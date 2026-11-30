@@ -5,6 +5,7 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.slot
 import no.nav.syfo.api.exception.ControllerExceptionHandler
 import no.nav.syfo.consumer.azuread.v2.IAzureAdV2TokenConsumer
 import no.nav.syfo.metric.Metric
@@ -24,6 +25,7 @@ class PdlLoggingTest :
         for (operation in listOf("person_fetch", "aktorid_fetch", "personident_fetch")) {
             test("$operation HTTP failure produces one terminal API event with the original cause and status") {
                 val client = mockk<RestTemplate>()
+                val request = slot<HttpEntity<*>>()
                 val cause =
                     HttpServerErrorException.create(
                         HttpStatus.SERVICE_UNAVAILABLE,
@@ -36,7 +38,7 @@ class PdlLoggingTest :
                     client.exchange(
                         any<String>(),
                         HttpMethod.POST,
-                        any<HttpEntity<*>>(),
+                        capture(request),
                         any<ParameterizedTypeReference<Any>>(),
                     )
                 } throws cause
@@ -56,6 +58,7 @@ class PdlLoggingTest :
                         handler.handleException(error, mockk<WebRequest>(relaxed = true)).statusCode shouldBe
                             HttpStatus.INTERNAL_SERVER_ERROR
                     }
+                request.captured.headers.getFirst("behandlingsnummer") shouldBe "B426"
                 logs.size shouldBe 1
                 val event = logs.single()
                 event["event_type"].asString() shouldBe "pdl_lookup_failed"
