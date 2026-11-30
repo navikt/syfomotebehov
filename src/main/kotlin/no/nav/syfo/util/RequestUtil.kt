@@ -12,9 +12,8 @@ const val NAV_PERSONIDENTER_HEADER = "Nav-Personidenter"
 
 const val NAV_CONSUMER_TOKEN_HEADER = "Nav-Consumer-Token"
 
-// Lenke til relevant behandling i behandlingskatalogen:
-// https://behandlingskatalog.nais.adeo.no/process/team/6a3b85e0-0e06-4f58-95bb-4318e31c4b2b/4fbbf6c1-345c-4b31-afdc-9258c401b230
-const val BEHANDLINGSNUMMER_MOTEBEHOV = "B380"
+// https://behandlingskatalog.intern.nav.no/process/purpose/SYFO/60868e2d-b151-47a3-a1a6-1d896fc3a88d
+const val BEHANDLINGSNUMMER_MOTEBEHOV = "B426"
 const val PDL_BEHANDLINGSNUMMER_HEADER = "behandlingsnummer"
 
 fun createCallId(): String = UUID.randomUUID().toString()
