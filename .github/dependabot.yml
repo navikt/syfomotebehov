@@ -5,18 +5,23 @@ updates:
     directory: "/"
     schedule:
       interval: daily
+      time: "06:00"
+      timezone: Europe/Oslo
     cooldown:
       default-days: 7
     groups:
       actions:
         patterns:
           - '*'
+        exclude-patterns:
+          - "navikt/teamesyfo-github-actions-workflows*"
 
   - package-ecosystem: gradle
     directory: "/"
     schedule:
       interval: daily
-      time: "14:30"
+      time: "06:00"
+      timezone: Europe/Oslo
     cooldown:
       default-days: 7
     open-pull-requests-limit: 20
