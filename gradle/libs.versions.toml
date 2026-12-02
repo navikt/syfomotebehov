@@ -2,7 +2,7 @@
 commons-text = "1.15.0"
 confluent = "8.2.3"
 esyfo-logger = "0.3.0"
-flyway = "13.12.2"
+flyway = "13.13.0"
 hikaricp = "7.1.0"
 isdialogmote-schema = "1.0.5"
 jackson = "3.3.0"
