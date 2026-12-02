@@ -1,37 +1,11 @@
 group = "no.nav.syfo"
 
-val junitJupiterVersion = "6.1.3"
-val esyfoLoggerVersion = "0.3.0"
-val flywayVersion = "13.12.2"
-val tokenSupportVersion = "6.0.12"
-val mockkVersion = "1.14.12"
-val nimbusVersion = "10.10"
-val kotestTestContainersExtensionVersion = "2.0.2"
-val wiremockKotestExtensionVersion = "3.1.0"
-val springMockkVersion = "5.0.1"
-val confluent = "8.2.3"
-val isdialogmoteSchema = "1.0.5"
-val jsoupVersion = "1.24.1"
-val logstashVersion = "9.0"
-val javaxInjectVersion = "1"
-val owaspSanitizerVersion = "20261110.1"
-val apacheCommonsTextVersion = "1.15.0"
-val apacheMinaVersion = "2.2.10"
-val jakartaRsApiVersion = "4.0.0"
-val nettyVersion = "4.2.21.Final"
-val hikari = "7.1.0"
-val postgres = "42.7.15"
-val testcontainersVersion = "1.21.4"
-val kotestVersion = "6.2.7"
-val springKotestExtensionVersion = "1.3.0"
-val jacksonVersion = "3.3.0"
-
 plugins {
     id("java")
-    id("org.springframework.boot") version "4.1.2"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.spring)
 }
 
 repositories {
@@ -47,7 +21,7 @@ dependencies {
 
     lockConstraintToVersion(dependencyVersion = springBootVersion(), lockToVersion = "4.1.2") {
         // Override every Netty module together: mixing versions breaks the native epoll transport (#811).
-        implementation(platform("io.netty:netty-bom:$nettyVersion")) {
+        implementation(platform(libs.netty.bom)) {
             because("CVE in lower versions")
         }
     }
@@ -55,8 +29,8 @@ dependencies {
     implementation(kotlin("stdlib"))
     implementation(kotlin("reflect"))
     implementation("org.apache.httpcomponents.client5:httpclient5")
-    implementation("tools.jackson.module:jackson-module-kotlin:$jacksonVersion")
-    implementation("tools.jackson.core:jackson-core:$jacksonVersion")
+    implementation(libs.jackson.module.kotlin)
+    implementation(libs.jackson.core)
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-jersey")
@@ -66,54 +40,54 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-flyway")
 
     implementation("io.micrometer:micrometer-registry-prometheus")
-    implementation("no.nav.security:token-validation-spring:$tokenSupportVersion")
+    implementation(libs.token.validation.spring)
     implementation("org.springframework.kafka:spring-kafka") {
         exclude(group = "log4j", module = "log4j")
     }
 
-    implementation("net.logstash.logback:logstash-logback-encoder:$logstashVersion")
-    implementation("no.nav.esyfo.observability:esyfo-logger:$esyfoLoggerVersion")
+    implementation(libs.logstash.logback.encoder)
+    implementation(libs.esyfo.logger)
     implementation("ch.qos.logback:logback-classic")
 
-    implementation("io.confluent:kafka-avro-serializer:$confluent") {
+    implementation(libs.kafka.avro.serializer) {
         exclude(group = "org.apache.kafka", module = "kafka-clients")
     }
-    implementation("no.nav.syfo.dialogmote.avro:isdialogmote-schema:$isdialogmoteSchema")
-    implementation("javax.inject:javax.inject:$javaxInjectVersion")
+    implementation(libs.isdialogmote.schema)
+    implementation(libs.javax.inject)
 
-    implementation("org.apache.commons:commons-text:$apacheCommonsTextVersion")
-    implementation("org.apache.mina:mina-core:$apacheMinaVersion")
-    implementation("com.nimbusds:nimbus-jose-jwt:$nimbusVersion")
-    implementation("com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer:$owaspSanitizerVersion")
-    implementation("org.jsoup:jsoup:$jsoupVersion")
-    implementation("jakarta.ws.rs:jakarta.ws.rs-api:$jakartaRsApiVersion")
+    implementation(libs.commons.text)
+    implementation(libs.mina.core)
+    implementation(libs.nimbus.jose.jwt)
+    implementation(libs.owasp.java.html.sanitizer)
+    implementation(libs.jsoup)
+    implementation(libs.jakarta.ws.rs.api)
 
-    implementation("org.flywaydb:flyway-core:$flywayVersion")
-    implementation("org.flywaydb:flyway-database-postgresql:$flywayVersion")
-    implementation("com.zaxxer:HikariCP:$hikari")
-    implementation("org.postgresql:postgresql:$postgres")
+    implementation(libs.flyway.core)
+    implementation(libs.flyway.database.postgresql)
+    implementation(libs.hikaricp)
+    implementation(libs.postgresql)
 
     testImplementation("org.springframework.boot:spring-boot-starter-flyway-test")
-    testImplementation("org.junit.jupiter:junit-jupiter:$junitJupiterVersion")
-    testImplementation("no.nav.security:token-validation-spring-test:$tokenSupportVersion")
+    testImplementation(libs.junit.jupiter)
+    testImplementation(libs.token.validation.spring.test)
     testImplementation("org.springframework.kafka:spring-kafka-test")
     testImplementation("org.springframework.boot:spring-boot-starter-test") {
         exclude(module = "junit")
     }
-    testImplementation("io.kotest:kotest-runner-junit5:$kotestVersion")
+    testImplementation(libs.kotest.runner.junit5)
 
-    testImplementation("io.kotest:kotest-extensions-spring:$kotestVersion")
-    testImplementation("io.mockk:mockk:$mockkVersion")
-    testImplementation("com.ninja-squad:springmockk:$springMockkVersion")
+    testImplementation(libs.kotest.extensions.spring)
+    testImplementation(libs.mockk)
+    testImplementation(libs.springmockk)
     testImplementation("org.springframework.boot:spring-boot-testcontainers")
-    testImplementation("io.kotest:kotest-extensions-testcontainers:$kotestVersion")
-    testImplementation("org.testcontainers:testcontainers:$testcontainersVersion")
-    testImplementation("org.testcontainers:kafka:$testcontainersVersion")
-    testImplementation("org.testcontainers:postgresql:$testcontainersVersion")
-    testImplementation("org.testcontainers:junit-jupiter:$testcontainersVersion")
-    testImplementation("io.kotest:kotest-assertions-core:$kotestVersion")
-    testImplementation("io.kotest:kotest-property:$kotestVersion")
-    testImplementation("io.kotest:kotest-extensions-wiremock:$kotestVersion")
+    testImplementation(libs.kotest.extensions.testcontainers)
+    testImplementation(libs.testcontainers)
+    testImplementation(libs.testcontainers.kafka)
+    testImplementation(libs.testcontainers.postgresql)
+    testImplementation(libs.testcontainers.junit.jupiter)
+    testImplementation(libs.kotest.assertions.core)
+    testImplementation(libs.kotest.property)
+    testImplementation(libs.kotest.extensions.wiremock)
 }
 
 java.toolchain {
