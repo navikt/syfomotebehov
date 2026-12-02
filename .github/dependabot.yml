@@ -1,5 +1,10 @@
 version: 2
 
+registries:
+  nav-maven-mirror:
+    type: maven-repository
+    url: https://github-package-registry-mirror.gc.nav.no/cached/maven-release
+
 updates:
   - package-ecosystem: github-actions
     directory: "/"
@@ -18,6 +23,8 @@ updates:
 
   - package-ecosystem: gradle
     directory: "/"
+    registries:
+      - nav-maven-mirror
     schedule:
       interval: daily
       time: "06:00"
