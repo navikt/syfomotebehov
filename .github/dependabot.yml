@@ -25,3 +25,8 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 20
+    groups:
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin.*"
+          - "org.jetbrains.kotlin:*"
