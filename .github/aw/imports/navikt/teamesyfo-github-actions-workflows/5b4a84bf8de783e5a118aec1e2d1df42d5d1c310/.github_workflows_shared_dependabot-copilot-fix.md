@@ -120,8 +120,32 @@ jobs:
           fi
   # Setter etiketten uansett utfall, slik at neste kjøring ikke tar samme PR.
   # CI-instruksen kommer bare når en push er bekreftet.
+  # CI lytter på ready_for_review i repoer med ci-start: ready-for-review.
+  # GitHub krever contents: write for å gjøre en PR om til draft. Jobben sjekker
+  # ikke ut kode og kjører bare én gh-kommando, så finalize beholder smalere
+  # rettigheter. Bare første forsøk endrer PR-en, så en ny kjøring overstyrer
+  # ikke et menneskes valg.
+  draft:
+    needs: [activation, safe_outputs]
+    if: ${{ !cancelled() && github.run_attempt == '1' && needs.safe_outputs.outputs.push_commit_sha != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Gjør PR-en til draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.inputs.pr-number }}
+          CI_START: ${{ github.aw.import-inputs.ci-start }}
+        run: |
+          [ "$CI_START" = ready-for-review ] || exit 0
+          case "$NUMBER" in ''|*[!0-9]*) echo "::error::Ugyldig PR-nummer"; exit 1;; esac
+          gh pr ready "$NUMBER" --repo "$REPO" --undo || echo "::warning::Klarte ikke å gjøre PR-en om til draft."
   finalize:
-    needs: [activation, agent, detection, safe_outputs]
+    # CI-instruksen leser draft-statusen, så den venter på draft-jobben.
+    needs: [activation, agent, detection, safe_outputs, draft]
     detection-gate: status-only
     # Agenten kjører bare når pre-activation har validert pr-number.
     if: always() && needs.agent.result != 'skipped'
@@ -136,18 +160,6 @@ jobs:
           REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.inputs.pr-number }}
         run: gh pr edit "$NUMBER" --repo "$REPO" --add-label copilot-fix
-      # CI lytter på ready_for_review i repoer med ci-start: ready-for-review.
-      # Bare første forsøk endrer PR-en, så en ny kjøring overstyrer ikke et menneskes valg.
-      - name: Gjør PR-en til draft
-        if: ${{ !cancelled() && github.run_attempt == '1' && needs.safe_outputs.outputs.push_commit_sha != '' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          NUMBER: ${{ github.event.inputs.pr-number }}
-          CI_START: ${{ github.aw.import-inputs.ci-start }}
-        run: |
-          [ "$CI_START" = ready-for-review ] || exit 0
-          gh pr ready "$NUMBER" --repo "$REPO" --undo || echo "::warning::Klarte ikke å gjøre PR-en om til draft."
       - name: Gi CI-instruks
         # Prøves igjen ved en ny kjøring av feilede jobber. Markøren hindrer en
         # ny kommentar for samme push.
