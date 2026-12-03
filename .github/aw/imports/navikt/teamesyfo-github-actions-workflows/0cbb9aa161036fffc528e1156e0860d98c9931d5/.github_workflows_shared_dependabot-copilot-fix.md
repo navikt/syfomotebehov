@@ -11,6 +11,7 @@ import-schema:
     description: Hvordan et menneske starter CI etter agentens push.
 
 permissions:
+  actions: read
   contents: read
   pull-requests: read
   copilot-requests: write
@@ -35,6 +36,32 @@ pre-agent-steps:
         exit 1
       fi
       git checkout -B "$HEAD_REF" "$HEAD_SHA"
+  # Sandkassen kan ikke skrive til ~/.gradle. Agenten bruker denne katalogen.
+  - name: Lag Gradle-katalog for agenten
+    run: mkdir -p /tmp/gh-aw/agent/gradle-home
+  # Agenten har ikke tilgang til Actions-loggene. Slutten av loggen fra hver
+  # feilet jobb på den validerte commiten legges i /tmp/gh-aw/agent/ci-logs.
+  - name: Hent logger fra feilede CI-jobber
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ needs.pre_activation.outputs.head_sha }}
+    run: |
+      set -euo pipefail
+      dir=/tmp/gh-aw/agent/ci-logs
+      mkdir -p "$dir"
+      gh api --paginate "repos/$REPO/commits/$HEAD_SHA/check-runs?per_page=100" \
+        --jq '.check_runs[] | select(.app.slug == "github-actions" and (.conclusion == "failure" or .conclusion == "timed_out")) | "\(.id)\t\(.name)"' \
+        | while IFS=$'\t' read -r id name; do
+            file="$dir/$(printf '%s' "$name" | tr -c 'A-Za-z0-9._-' '_').log"
+            if curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+              "$GITHUB_API_URL/repos/$REPO/actions/jobs/$id/logs" < /dev/null \
+              | sed 's/\x1b\[[0-9;]*m//g' | tail -n 300 > "$file"; then
+              echo "Hentet logg for $name"
+            else
+              echo "::warning::Fikk ikke hentet logg for $name"
+            fi
+          done
 
 
 tools:
@@ -227,8 +254,13 @@ med den nye versjonen.
    Copilot-reviewen. Punktene under **Must change** og **Should change** i den
    reviewen er oppgavelisten din.
    Kontroller hvert punkt mot release notes og koden før du endrer noe.
+   Har CI feilet, ligger slutten av loggen fra hver feilet jobb i
+   `/tmp/gh-aw/agent/ci-logs/`. Les dem før du leter etter årsaken.
 2. PR-branchen `${{ needs.pre_activation.outputs.head_ref }}` er allerede
    sjekket ut. Bli på den. Rettelsen må committes oppå den.
+   Bruker repoet Gradle, kjør det med
+   `export GRADLE_USER_HOME=/tmp/gh-aw/agent/gradle-home`. Workflowen har laget
+   katalogen til dette, fordi sandkassen ikke kan skrive til `~/.gradle`.
 3. Les release notes og migreringsguiden for den nye versjonen. Bruk `curl` mot
    GitHub, for eksempel `https://api.github.com/repos/<eier>/<repo>/releases`.
    Nettverket er begrenset til GitHub og pakkeregistrene.
