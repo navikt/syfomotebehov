@@ -18,6 +18,9 @@ updates:
           - '*'
         exclude-patterns:
           - "navikt/teamesyfo-github-actions-workflows*"
+    ignore:
+      # Oppdateres med `gh aw upgrade` og ny kompilering, ikke av Dependabot.
+      - dependency-name: "github/gh-aw-actions*"
 
   - package-ecosystem: gradle
     directory: "/"
