@@ -86,6 +86,11 @@ Work in this order, so that the most important evidence comes first:
   not claim that tests pass unless you read a completed check run.
 - List what a human must verify, and say clearly when you could not read the
   upstream notes or determine the impact.
+- End with a conclusion that a workflow reads. Write `needed` when Must change
+  names a change that this pull request does not handle, or when Should change
+  names a change in this repository. Otherwise write `unknown` when you could
+  not read the upstream notes or determine the impact, and `none` when you
+  could.
 
 Always post this summary as one review comment on the changed version line,
 also when you post findings as separate comments. If you cannot comment on that
@@ -105,6 +110,7 @@ and the searches run>
 **Tests:** <tests that cover the affected code, or "none found">; <completed
 checks and their results, or "no completed checks read">
 **Human must verify:** <what a human must check>
+**Copilot-fix:** <needed, none or unknown>
 ```
 
 If you cannot finish the evidence work, still post the full summary. Put what

@@ -8,7 +8,8 @@ model: claude-opus-5.5
 
 on:
   schedule:
-    - cron: "30 6 * * 1-5"
+    # Kl. :15 og :45, et kvarter etter automerge v2, så Copilot rekker å reviewe.
+    - cron: "15,45 7-15 * * 1-5"
       timezone: "Europe/Oslo"
   workflow_dispatch:
     inputs:
@@ -41,8 +42,8 @@ concurrency:
   cancel-in-progress: false
   job-discriminator: ${{ github.run_id }}
 
-max-ai-credits: 400
-max-daily-ai-credits: 800
+max-ai-credits: 1000
+max-daily-ai-credits: 5000
 max-turns: 80
 timeout-minutes: 45
 
