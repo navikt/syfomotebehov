@@ -39,6 +39,16 @@ pre-agent-steps:
   # Sandkassen kan ikke skrive til ~/.gradle. Agenten bruker denne katalogen.
   - name: Lag Gradle-katalog for agenten
     run: mkdir -p /tmp/gh-aw/agent/gradle-home
+  # cacerts i JDK-en er en symlenke som ikke virker i sandkassen. Agenten får
+  # en kopi av den samme truststoren.
+  - name: Kopier Java-truststoren for agenten
+    run: |
+      set -euo pipefail
+      # setup-java setter JAVA_HOME. Uten Java trenger agenten ingen truststore.
+      java_home=${JAVA_HOME:-}
+      [ -n "$java_home" ] || exit 0
+      mkdir -p /tmp/gh-aw/agent/certs
+      cp "$(readlink -f "$java_home/lib/security/cacerts")" /tmp/gh-aw/agent/certs/cacerts
   # Agenten har ikke tilgang til Actions-loggene. Slutten av loggen fra hver
   # feilet jobb på den validerte commiten legges i /tmp/gh-aw/agent/ci-logs.
   - name: Hent logger fra feilede CI-jobber
@@ -258,9 +268,14 @@ med den nye versjonen.
    `/tmp/gh-aw/agent/ci-logs/`. Les dem før du leter etter årsaken.
 2. PR-branchen `${{ needs.pre_activation.outputs.head_ref }}` er allerede
    sjekket ut. Bli på den. Rettelsen må committes oppå den.
-   Bruker repoet Gradle, kjør det med
-   `export GRADLE_USER_HOME=/tmp/gh-aw/agent/gradle-home`. Workflowen har laget
-   katalogen til dette, fordi sandkassen ikke kan skrive til `~/.gradle`.
+   Bruker repoet Gradle, kjør først:
+   ```bash
+   export GRADLE_USER_HOME=/tmp/gh-aw/agent/gradle-home
+   export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Djavax.net.ssl.trustStore=/tmp/gh-aw/agent/certs/cacerts"
+   ```
+   Workflowen har laget begge til dette. Sandkassen kan ikke skrive til
+   `~/.gradle`, og truststoren i JDK-en virker ikke der. Filen er en kopi av den
+   samme truststoren.
 3. Les release notes og migreringsguiden for den nye versjonen. Bruk `curl` mot
    GitHub, for eksempel `https://api.github.com/repos/<eier>/<repo>/releases`.
    Nettverket er begrenset til GitHub og pakkeregistrene.
