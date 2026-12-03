@@ -30,7 +30,7 @@ on:
     - name: Velg Dependabot-PR
       # Den delte delen leser outputs fra steget med id select.
       id: select
-      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@4e67aad94b23909e7261d81827a682ccb83221d3
+      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@5b4a84bf8de783e5a118aec1e2d1df42d5d1c310
       with:
         pr-number: ${{ github.event.inputs.pr-number }}
 
@@ -65,7 +65,7 @@ network:
 
 # Velgeren, jobbene, verktøyene, safe-outputs og den felles prompten.
 imports:
-  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@4e67aad94b23909e7261d81827a682ccb83221d3
+  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@5b4a84bf8de783e5a118aec1e2d1df42d5d1c310
     with:
       ci-start: ready-for-review
 ---
