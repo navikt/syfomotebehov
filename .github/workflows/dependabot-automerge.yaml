@@ -20,6 +20,9 @@ jobs:
       contents: read
       pull-requests: write
       statuses: read
-    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependabot-automerge-v2.yaml@13ac7bd51409eee55afc5839342f62e36272fa77 # main
+    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependabot-automerge-v2.yaml@57c09b48b8061f8767ccee70c33d24821eb7863e # v1.1.0
+    with:
+      # dependabot-copilot-fix analyserer disse PR-ene selv.
+      copilot-review: false
     secrets:
       AUTOMERGE_APP_PRIVATE_KEY: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}

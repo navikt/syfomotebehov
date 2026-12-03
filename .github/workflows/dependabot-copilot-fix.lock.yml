@@ -1,5 +1,5 @@
-# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"861daa778b1c5c899a2c63ec087f4b4d207910e78d5d7a43c385bfcdd8924d3f","body_hash":"e5a681c0ac66cb073b123b41d0ac6827069816b389262bab55c259c9b6cde569","compiler_version":"v1.2.2","strict":true,"agent_id":"copilot","agent_model":"claude-opus-5.5","engine_versions":{"copilot":"1.0.103"}}
-# gh-aw-manifest: {"version":1,"secrets":["GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-java","sha":"77dd5b2ce225ea11469928ac317850245a74ae78","version":"v6.2.0"},{"repo":"actions/setup-node","sha":"949feb2413d6458794dcd2491c4babbbce0c15c1","version":"v7.1.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"53d0749e19424a918acd82b4d140264ce48f2f14","version":"v1.2.2"},{"repo":"navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix","sha":"eed7648bd5b9bff6863eeda0cf52e8c7e346b036","version":"eed7648bd5b9bff6863eeda0cf52e8c7e346b036"}],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11","digest":"sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11","digest":"sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11","digest":"sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.6","digest":"sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc","pinned_image":"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc"},{"image":"ghcr.io/github/github-mcp-server:v2.1.0","digest":"sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a","pinned_image":"ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","list_commits","pull_request_read"]},{"name":"safeoutputs","tools":["add_comment","noop","push_to_pull_request_branch"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
+# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"7a135c8d2676b7e4f5ec1bee93ac2966cce302a275394c1a481e5f1a5c52cc9d","body_hash":"e5a681c0ac66cb073b123b41d0ac6827069816b389262bab55c259c9b6cde569","compiler_version":"v1.2.2","strict":true,"agent_id":"copilot","agent_model":"claude-opus-5.5","engine_versions":{"copilot":"1.0.103"}}
+# gh-aw-manifest: {"version":1,"secrets":["GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-java","sha":"77dd5b2ce225ea11469928ac317850245a74ae78","version":"v6.2.0"},{"repo":"actions/setup-node","sha":"949feb2413d6458794dcd2491c4babbbce0c15c1","version":"v7.1.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"53d0749e19424a918acd82b4d140264ce48f2f14","version":"v1.2.2"},{"repo":"navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix","sha":"57c09b48b8061f8767ccee70c33d24821eb7863e","version":"v1.1.0"}],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11","digest":"sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11","digest":"sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11","digest":"sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.6","digest":"sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc","pinned_image":"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc"},{"image":"ghcr.io/github/github-mcp-server:v2.1.0","digest":"sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a","pinned_image":"ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","list_commits","pull_request_read"]},{"name":"safeoutputs","tools":["add_comment","noop","push_to_pull_request_branch"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
 # This file was automatically generated by gh-aw (v1.2.2). DO NOT EDIT. To debug this workflow, load the skill at https://github.com/github/gh-aw/blob/main/debug.md
 #
 #    ___                   _   _
@@ -29,7 +29,7 @@
 #
 # Resolved workflow manifest:
 #   Imports:
-#     - navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@eed7648bd5b9bff6863eeda0cf52e8c7e346b036
+#     - navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@57c09b48b8061f8767ccee70c33d24821eb7863e
 #
 # Secrets used:
 #   - GH_AW_DEFAULT_OTLP_ENDPOINT
@@ -46,7 +46,7 @@
 #   - actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
 #   - actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
 #   - github/gh-aw-actions/setup@53d0749e19424a918acd82b4d140264ce48f2f14 # v1.2.2
-#   - navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@eed7648bd5b9bff6863eeda0cf52e8c7e346b036
+#   - navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@57c09b48b8061f8767ccee70c33d24821eb7863e # v1.1.0
 #
 # Container images used:
 #   - ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e
@@ -70,7 +70,7 @@ on:
   # steps: # Steps injected into pre-activation job
   # - id: select
   # name: Velg Dependabot-PR
-  # uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@eed7648bd5b9bff6863eeda0cf52e8c7e346b036
+  # uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@57c09b48b8061f8767ccee70c33d24821eb7863e
   # with:
   # pr-number: ${{ github.event.inputs.pr-number }}
   workflow_dispatch:
@@ -108,7 +108,9 @@ env:
 jobs:
   activation:
     name: activation
-    needs: pre_activation
+    needs:
+      - pre_activation
+      - validated
     if: >
       needs.pre_activation.outputs.activated == 'true' && (github.event_name == 'workflow_dispatch' && github.run_attempt == '1' &&
       needs.pre_activation.outputs.pr_number != '')
@@ -386,9 +388,12 @@ jobs:
 
             Du er utvikler i team eSyfo. Dependabot-PR #__GH_AW_EXPR_80FB632A__
             i `__GH_AW_GITHUB_REPOSITORY__` oppdaterer en avhengighet. Workflowen valgte den
-            fordi: __GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER__. Oppgaven din er å rette det
-            Copilot-reviewen sier må eller bør endres, og å få koden og testene til å virke
-            med den nye versjonen.
+            fordi: __GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER__.
+
+            Oppgaven din er å gjøre det en erfaren utvikler i teamet ville gjort med
+            oppdateringen: finne ut hva som er endret, om koden i repoet blir berørt, og
+            rette det som trengs, slik at koden og testene virker med den nye versjonen. Er
+            det ingenting å rette, er analysen i kommentaren resultatet.
 
             ## Sikkerhet
 
@@ -408,12 +413,11 @@ jobs:
 
             ## Fremgangsmåte
 
-            1. Les PR-en med `pull_request_read`: beskrivelse, endrede filer, Copilots
-               review-kommentarer og eventuelle feilede checks. Bruk Copilot-reviewen med id
-               `__GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID__`. Er id-en tom, bruk den nyeste
-               Copilot-reviewen. Punktene under **Must change** og **Should change** i den
-               reviewen er oppgavelisten din.
-               Kontroller hvert punkt mot release notes og koden før du endrer noe.
+            1. Les PR-en med `pull_request_read`: beskrivelse, endrede filer og eventuelle
+               feilede checks. Finnes det en Copilot-review av oppdateringen (id
+               `__GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID__`, tom hvis ingen), les den som
+               et innspill. Den kan mangle kilder, så kontroller den mot release notes og
+               koden.
                Har CI feilet, ligger slutten av loggen fra hver feilet jobb i
                `/tmp/gh-aw/agent/ci-logs/`. Les dem før du leter etter årsaken.
             2. PR-branchen `__GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF__` er allerede
@@ -429,14 +433,20 @@ jobs:
                Bruker repoet pnpm, har workflowen allerede installert avhengighetene fra
                lockfila i `node_modules`. Ikke kjør `pnpm install`. Sandkassen når ikke
                GitHub Packages. Mangler `node_modules`, skriv det i kommentaren.
-            3. Les release notes og migreringsguiden for den nye versjonen. Bruk `curl` mot
-               GitHub, for eksempel `https://api.github.com/repos/<eier>/<repo>/releases`.
-               Nettverket er begrenset til GitHub og pakkeregistrene.
+            3. Finn kilden til avhengigheten, for eksempel `repository` i pakkens metadata
+               i registryet. Les release notes, changelog og migreringsguide for alle
+               versjoner mellom den gamle og den nye. Bruk `curl` mot
+               `https://api.github.com/repos/<eier>/<repo>/releases` og
+               `https://raw.githubusercontent.com/<eier>/<repo>/<tag>/CHANGELOG.md`.
+               GitHub-verktøyene gjelder bare dette repoet. Nettverket er begrenset til
+               GitHub og pakkeregistrene. Søk så i repoet etter API-er, konfigurasjon og
+               plugins som endringene rammer.
             4. Bygg og test lokalt før du endrer noe, slik at du ser utgangspunktet.
                Følg «Bygg og verifiser» under.
-            5. Rett punktene fra Copilots review og feilene du finner. Følg kodestilen i
-               repoet og `.github/copilot-instructions.md`. Et punkt som krever endring i
-               andre filer enn de du kan endre, beskriver du i kommentaren i stedet.
+            5. Rett det som oppdateringen krever: brudd og endret oppførsel som rammer
+               koden, og feilene du finner. Følg kodestilen i repoet og
+               `.github/copilot-instructions.md`. En endring i andre filer enn dem du kan
+               endre, beskriver du i kommentaren i stedet.
             6. Verifiser den endelige koden slik «Bygg og verifiser» sier. Push bare hvis
                sjekkene er grønne. Commit rettelsene på PR-branchen med en kort melding på
                norsk.
@@ -450,10 +460,15 @@ jobs:
 
             Kommentaren skal ha disse delene:
 
-            - **Hva som endret seg i avhengigheten**, med lenke til release notes.
-            - **Hva du endret** for hvert punkt i Copilots review, eller hvorfor punktet
-              ikke trengte en endring.
+            - **Hva som endret seg i avhengigheten:** de viktigste endringene mellom
+              versjonene, med lenke til kildene du leste. Si hvilke kilder du ikke fikk
+              lest.
+            - **Hva som rammer dette repoet:** hvert brudd eller hver endret oppførsel som
+              treffer koden, med fil og linje, eller hvilke søk som ikke ga treff.
+            - **Hva du endret**, eller hvorfor ingen endring trengs.
             - **Hva du har kjørt**, og hva du ikke kunne kjøre.
+            - **Anbefaling:** én linje, for eksempel «Kan merges etter review», «Trenger en
+              manuell endring i …» eller «Bør vente fordi …».
             - **Usikkerhet** som reviewer bør se nærmere på.
 
             Ikke skriv hvordan CI startes. Workflowen legger til den instruksen selv når
@@ -469,14 +484,14 @@ jobs:
         with:
           github-token: no-authentication
           script: |
-            const promptEnvironment = new Set(["GH_AW_ACTIONS_DIR","GH_AW_ENGINE_ID","GH_AW_EXPR_76DF9333","GH_AW_EXPR_77C1A4D2","GH_AW_EXPR_7C248226","GH_AW_EXPR_80FB632A","GH_AW_EXPR_C19C384F","GH_AW_GITHUB_ACTOR","GH_AW_GITHUB_REPOSITORY","GH_AW_GITHUB_RUN_ID","GH_AW_GITHUB_WORKSPACE","GH_AW_MCP_CLI_SERVERS_LIST","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_ACTIVATED","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER","GH_AW_PROMPT","GH_AW_SKILL_DIR","GH_AW_SKILL_EXT","GH_AW_SUB_AGENT_DIR","GH_AW_SUB_AGENT_EXT","GITHUB_ACTION","GITHUB_ACTOR","GITHUB_API_URL","GITHUB_EVENT_NAME","GITHUB_EVENT_PATH","GITHUB_GRAPHQL_URL","GITHUB_JOB","GITHUB_OUTPUT","GITHUB_REF","GITHUB_REPOSITORY","GITHUB_RUN_ATTEMPT","GITHUB_RUN_ID","GITHUB_RUN_NUMBER","GITHUB_SERVER_URL","GITHUB_SHA","GITHUB_STEP_SUMMARY","GITHUB_WORKFLOW","GITHUB_WORKSPACE","PATH","RUNNER_ARCH","RUNNER_OS","RUNNER_TEMP"]);
+            const promptEnvironment = new Set(["GH_AW_ACTIONS_DIR","GH_AW_ENGINE_ID","GH_AW_EXPR_76DF9333","GH_AW_EXPR_77C1A4D2","GH_AW_EXPR_7C248226","GH_AW_EXPR_80FB632A","GH_AW_EXPR_C19C384F","GH_AW_GITHUB_ACTOR","GH_AW_GITHUB_REPOSITORY","GH_AW_GITHUB_RUN_ID","GH_AW_GITHUB_WORKSPACE","GH_AW_MCP_CLI_SERVERS_LIST","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_ACTIVATED","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER","GH_AW_NEEDS_VALIDATED_OUTPUTS_HEAD_SHA","GH_AW_PROMPT","GH_AW_SKILL_DIR","GH_AW_SKILL_EXT","GH_AW_SUB_AGENT_DIR","GH_AW_SUB_AGENT_EXT","GITHUB_ACTION","GITHUB_ACTOR","GITHUB_API_URL","GITHUB_EVENT_NAME","GITHUB_EVENT_PATH","GITHUB_GRAPHQL_URL","GITHUB_JOB","GITHUB_OUTPUT","GITHUB_REF","GITHUB_REPOSITORY","GITHUB_RUN_ATTEMPT","GITHUB_RUN_ID","GITHUB_RUN_NUMBER","GITHUB_SERVER_URL","GITHUB_SHA","GITHUB_STEP_SUMMARY","GITHUB_WORKFLOW","GITHUB_WORKSPACE","PATH","RUNNER_ARCH","RUNNER_OS","RUNNER_TEMP"]);
             for (const name of Object.keys(process.env)) {
               if (!promptEnvironment.has(name)) delete process.env[name];
             }
             global.core = core;
             global.context = context;
             const { main } = require(process.env.GH_AW_ACTIONS_DIR + '/interpolate_prompt.cjs');
-            await main({ authorExpressions: {"github.event.inputs.pr-number":"GH_AW_EXPR_80FB632A","github.repository":"GH_AW_GITHUB_REPOSITORY","needs.pre_activation.outputs.activated":"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_ACTIVATED","needs.pre_activation.outputs.head_ref":"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF","needs.pre_activation.outputs.review_id":"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID","needs.pre_activation.outputs.trigger":"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER"} });
+            await main({ authorExpressions: {"github.event.inputs.pr-number":"GH_AW_EXPR_80FB632A","github.repository":"GH_AW_GITHUB_REPOSITORY","needs.pre_activation.outputs.activated":"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_ACTIVATED","needs.pre_activation.outputs.head_ref":"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF","needs.pre_activation.outputs.review_id":"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID","needs.pre_activation.outputs.trigger":"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER","needs.validated.outputs.head_sha":"GH_AW_NEEDS_VALIDATED_OUTPUTS_HEAD_SHA"} });
         env:
           GH_AW_ACTIONS_DIR: ${{ runner.temp }}/gh-aw/actions
           GH_AW_ENGINE_ID: copilot
@@ -496,6 +511,7 @@ jobs:
           GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF: ${{ needs.pre_activation.outputs.head_ref }}
           GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID: ${{ needs.pre_activation.outputs.review_id }}
           GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER: ${{ needs.pre_activation.outputs.trigger }}
+          GH_AW_NEEDS_VALIDATED_OUTPUTS_HEAD_SHA: ${{ needs.validated.outputs.head_sha }}
           GH_AW_OTLP_ENDPOINTS: ""
           GH_AW_OTLP_IF_MISSING: ""
           GH_AW_OTLP_LOGS_ENABLED: ""
@@ -515,7 +531,7 @@ jobs:
         with:
           github-token: no-authentication
           script: |
-            const promptEnvironment = new Set(["GH_AW_ACTIONS_DIR","GH_AW_EXPR_76DF9333","GH_AW_EXPR_77C1A4D2","GH_AW_EXPR_7C248226","GH_AW_EXPR_80FB632A","GH_AW_EXPR_C19C384F","GH_AW_GITHUB_ACTOR","GH_AW_GITHUB_REPOSITORY","GH_AW_GITHUB_RUN_ID","GH_AW_GITHUB_WORKSPACE","GH_AW_MCP_CLI_SERVERS_LIST","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_ACTIVATED","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER","GH_AW_PROMPT","GITHUB_ACTION","GITHUB_ACTOR","GITHUB_API_URL","GITHUB_EVENT_NAME","GITHUB_EVENT_PATH","GITHUB_GRAPHQL_URL","GITHUB_JOB","GITHUB_OUTPUT","GITHUB_REF","GITHUB_REPOSITORY","GITHUB_RUN_ATTEMPT","GITHUB_RUN_ID","GITHUB_RUN_NUMBER","GITHUB_SERVER_URL","GITHUB_SHA","GITHUB_STEP_SUMMARY","GITHUB_WORKFLOW","GITHUB_WORKSPACE","PATH","RUNNER_ARCH","RUNNER_OS","RUNNER_TEMP"]);
+            const promptEnvironment = new Set(["GH_AW_ACTIONS_DIR","GH_AW_EXPR_76DF9333","GH_AW_EXPR_77C1A4D2","GH_AW_EXPR_7C248226","GH_AW_EXPR_80FB632A","GH_AW_EXPR_C19C384F","GH_AW_GITHUB_ACTOR","GH_AW_GITHUB_REPOSITORY","GH_AW_GITHUB_RUN_ID","GH_AW_GITHUB_WORKSPACE","GH_AW_MCP_CLI_SERVERS_LIST","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_ACTIVATED","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER","GH_AW_NEEDS_VALIDATED_OUTPUTS_HEAD_SHA","GH_AW_PROMPT","GITHUB_ACTION","GITHUB_ACTOR","GITHUB_API_URL","GITHUB_EVENT_NAME","GITHUB_EVENT_PATH","GITHUB_GRAPHQL_URL","GITHUB_JOB","GITHUB_OUTPUT","GITHUB_REF","GITHUB_REPOSITORY","GITHUB_RUN_ATTEMPT","GITHUB_RUN_ID","GITHUB_RUN_NUMBER","GITHUB_SERVER_URL","GITHUB_SHA","GITHUB_STEP_SUMMARY","GITHUB_WORKFLOW","GITHUB_WORKSPACE","PATH","RUNNER_ARCH","RUNNER_OS","RUNNER_TEMP"]);
             for (const name of Object.keys(process.env)) {
               if (!promptEnvironment.has(name)) delete process.env[name];
             }
@@ -541,7 +557,8 @@ jobs:
                 GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_ACTIVATED: process.env.GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_ACTIVATED,
                 GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF: process.env.GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF,
                 GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID: process.env.GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID,
-                GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER: process.env.GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER
+                GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER: process.env.GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER,
+                GH_AW_NEEDS_VALIDATED_OUTPUTS_HEAD_SHA: process.env.GH_AW_NEEDS_VALIDATED_OUTPUTS_HEAD_SHA
               }
             });
         env:
@@ -562,6 +579,7 @@ jobs:
           GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF: ${{ needs.pre_activation.outputs.head_ref }}
           GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID: ${{ needs.pre_activation.outputs.review_id }}
           GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER: ${{ needs.pre_activation.outputs.trigger }}
+          GH_AW_NEEDS_VALIDATED_OUTPUTS_HEAD_SHA: ${{ needs.validated.outputs.head_sha }}
           GH_AW_OTLP_ENDPOINTS: ""
           GH_AW_OTLP_IF_MISSING: ""
           GH_AW_OTLP_LOGS_ENABLED: ""
@@ -653,6 +671,7 @@ jobs:
     needs:
       - activation
       - pre_activation
+      - validated
     if: (needs.activation.outputs.daily_ai_credits_exceeded != 'true') && (github.run_attempt == '1')
     runs-on: ubuntu-latest
     # Permissions for the agent job (workflow permissions default to none).
@@ -1582,6 +1601,7 @@ jobs:
       - finalize
       - head_guard
       - safe_outputs
+      - validated
     if: >
       always() && (needs.agent.result != 'skipped' || needs.activation.result == 'failure' || needs.activation.outputs.lockdown_check_failed == 'true' ||
       needs.activation.outputs.oauth_token_check_failed == 'true' || needs.activation.outputs.stale_lock_file_failed == 'true' ||
@@ -1599,9 +1619,9 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
-      GH_AW_JOB_DISPLAY_NAMES: "{\"activation\":\"activation\",\"agent\":\"agent\",\"conclusion\":\"conclusion\",\"detection\":\"detection\",\"draft\":\"draft\",\"finalize\":\"finalize\",\"head_guard\":\"head_guard\",\"pre_activation\":\"pre_activation\",\"safe_outputs\":\"safe_outputs\"}"
-      GH_AW_JOB_RESULTS: "{\"activation\":{\"result\":\"${{ needs.activation.result }}\"},\"agent\":{\"result\":\"${{ needs.agent.result }}\"},\"detection\":{\"result\":\"${{ needs.detection.result }}\"},\"draft\":{\"result\":\"${{ needs.draft.result }}\"},\"finalize\":{\"result\":\"${{ needs.finalize.result }}\"},\"head_guard\":{\"result\":\"${{ needs.head_guard.result }}\"},\"safe_outputs\":{\"result\":\"${{ needs.safe_outputs.result }}\"}}"
-      GH_AW_JOB_TIMING_ELIGIBLE: "{\"activation\":true,\"agent\":true,\"conclusion\":true,\"detection\":true,\"draft\":true,\"finalize\":true,\"head_guard\":true,\"pre_activation\":true,\"safe_outputs\":true}"
+      GH_AW_JOB_DISPLAY_NAMES: "{\"activation\":\"activation\",\"agent\":\"agent\",\"conclusion\":\"conclusion\",\"detection\":\"detection\",\"draft\":\"draft\",\"finalize\":\"finalize\",\"head_guard\":\"head_guard\",\"pre_activation\":\"pre_activation\",\"safe_outputs\":\"safe_outputs\",\"validated\":\"validated\"}"
+      GH_AW_JOB_RESULTS: "{\"activation\":{\"result\":\"${{ needs.activation.result }}\"},\"agent\":{\"result\":\"${{ needs.agent.result }}\"},\"detection\":{\"result\":\"${{ needs.detection.result }}\"},\"draft\":{\"result\":\"${{ needs.draft.result }}\"},\"finalize\":{\"result\":\"${{ needs.finalize.result }}\"},\"head_guard\":{\"result\":\"${{ needs.head_guard.result }}\"},\"safe_outputs\":{\"result\":\"${{ needs.safe_outputs.result }}\"},\"validated\":{\"result\":\"${{ needs.validated.result }}\"}}"
+      GH_AW_JOB_TIMING_ELIGIBLE: "{\"activation\":true,\"agent\":true,\"conclusion\":true,\"detection\":true,\"draft\":true,\"finalize\":true,\"head_guard\":true,\"pre_activation\":true,\"safe_outputs\":true,\"validated\":true}"
       GH_AW_RUNTIME_FEATURES: ${{ vars.GH_AW_RUNTIME_FEATURES }}
     outputs:
       noop_comment_body: ${{ steps.noop.outputs.noop_comment_body }}
@@ -2255,7 +2275,9 @@ jobs:
       - agent
       - detection
       - draft
+      - head_guard
       - safe_outputs
+      - validated
     if: always() && needs.agent.result != 'skipped'
     runs-on: ubuntu-latest
     # Permissions for the finalize job (workflow permissions default to none).
@@ -2272,12 +2294,44 @@ jobs:
           GH_HOST="${GITHUB_SERVER_URL#https://}"
           GH_HOST="${GH_HOST#http://}"
           echo "GH_HOST=${GH_HOST}" >> "$GITHUB_ENV"
-      - name: Sett etiketten copilot-fix
-        run: gh pr edit "$NUMBER" --repo "$REPO" --add-label copilot-fix
+      - name: Bekreft kommentar og sett etiketten copilot-fix
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          head_is_known() {
+            local head
+            # set -e gjelder ikke i et ||-uttrykk, så feil må gi exit her.
+            head=$(gh api "repos/$REPO/pulls/$NUMBER" --jq .head.sha) || exit 1
+            [ "$head" = "$VALIDATED_SHA" ] || [ "$head" = "$PUSHED_SHA" ] && return 0
+            echo "PR #$NUMBER har fått head $head under kjøringen. Ingen etikett, så en senere kjøring tar den nye commiten."
+            return 1
+          }
+          head_is_known || exit 0
+          export ANALYSIS="\"run_id\":\"$RUN_ID\""
+          export MARKER="<!-- copilot-fix-uten-analyse $RUN_ID -->"
+          found=$(gh api --paginate "repos/$REPO/issues/$NUMBER/comments?per_page=100" \
+            --jq '[.[] | select(.user.login == "github-actions[bot]" and ((.body | contains("gh-aw-execution") and contains(env.ANALYSIS)) or (.body | contains(env.MARKER))))] | length' \
+            | jq -s add)
+          if [ "$found" -eq 0 ]; then
+            gh pr comment "$NUMBER" --repo "$REPO" --body-file - <<EOF
+          $MARKER
+          Copilot-fix kjørte, men publiserte ingen analyse. Se kjøringen: $RUN_URL
+
+          Har PR-en etiketten copilot-fix, blir den ikke tatt igjen automatisk. Fjern etiketten for å prøve på nytt.
+          EOF
+          fi
+          # Ny sjekk rett før merkingen. Et kort vindu mellom oppslaget og
+          # merkingen gjenstår.
+          head_is_known || exit 0
+          gh pr edit "$NUMBER" --repo "$REPO" --add-label copilot-fix
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.inputs.pr-number }}
+          PUSHED_SHA: ${{ needs.safe_outputs.outputs.push_commit_sha }}
           REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          VALIDATED_SHA: ${{ needs.validated.outputs.head_sha }}
       - name: Gi CI-instruks
         if: ${{ !cancelled() && needs.safe_outputs.outputs.push_commit_sha != '' }}
         run: |
@@ -2390,7 +2444,7 @@ jobs:
           GH_AW_SETUP_AW_CONTEXT: ${{ inputs.aw_context }}
       - name: Velg Dependabot-PR
         id: select
-        uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@eed7648bd5b9bff6863eeda0cf52e8c7e346b036
+        uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@57c09b48b8061f8767ccee70c33d24821eb7863e # v1.1.0
         with:
           pr-number: ${{ github.event.inputs.pr-number }}
 
@@ -2576,3 +2630,27 @@ jobs:
             /tmp/gh-aw/safe-output-errors.json
           if-no-files-found: ignore
           retention-days: ${{ vars.GH_AW_DEFAULT_ARTIFACT_RETENTION_DAYS || '0' }}
+
+  validated:
+    name: validated
+    needs: pre_activation
+    if: needs.pre_activation.outputs.pr_number != ''
+    runs-on: ubuntu-latest
+    # Permissions for the validated job (workflow permissions default to none).
+    permissions: {}
+    outputs:
+      head_sha: "${{ needs.pre_activation.outputs.head_sha }}"
+    steps:
+      - name: Configure GH_HOST for enterprise compatibility
+        id: ghes-host-config
+        shell: bash
+        run: | # zizmor: ignore[github-env] - GITHUB_SERVER_URL is set by GitHub Actions, not user input.
+          # Derive GH_HOST from GITHUB_SERVER_URL so the gh CLI targets the correct
+          # GitHub instance (GHES/GHEC). On github.com this is a harmless no-op.
+          GH_HOST="${GITHUB_SERVER_URL#https://}"
+          GH_HOST="${GH_HOST#http://}"
+          echo "GH_HOST=${GH_HOST}" >> "$GITHUB_ENV"
+      - name: Videreformidle validert head-commit
+        run: "echo \"Validert head: $GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_SHA\""
+        env:
+          GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_SHA: ${{ needs.pre_activation.outputs.head_sha }}

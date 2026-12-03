@@ -8,6 +8,9 @@ registries:
 updates:
   - package-ecosystem: github-actions
     directory: "/"
+    # gh-aw-låsfiler flyttes bare med gh aw compile.
+    exclude-paths:
+      - ".github/workflows/*.lock.yml"
     schedule:
       interval: daily
       time: "06:00"
