@@ -11,8 +11,16 @@ on:
     # Kl. :15 og :45, et kvarter etter automerge v2, så Copilot rekker å reviewe.
     - cron: "15,45 7-15 * * 1-5"
       timezone: "Europe/Oslo"
+  # /copilot-fix <instruks> i en PR-kommentar. Velgeren sjekker skrivetilgang.
+  slash_command:
+    name: copilot-fix
+    events: [pull_request_comment]
   workflow_dispatch:
     inputs:
+      instruction:
+        description: Ekstra instruks fra /copilot-fix. Settes av velgeren.
+        required: false
+        type: string
       pr-number:
         description: Nummeret til én Dependabot-PR. Tom verdi velger den eldste PR-en som kvalifiserer, og starter workflowen på nytt for den.
         required: false
@@ -31,15 +39,22 @@ on:
     - name: Velg Dependabot-PR
       # Den delte delen leser outputs fra steget med id select.
       id: select
-      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@57c09b48b8061f8767ccee70c33d24821eb7863e # v1.1.0
+      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@47fd55b8a61ba73e75079c2b21f84540c402ae11 # v1.2.0
       with:
         pr-number: ${{ github.event.inputs.pr-number }}
+        instruction: ${{ github.event.inputs.instruction }}
 
 if: github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && needs.pre_activation.outputs.pr_number != ''
 
 concurrency:
-  group: dependabot-copilot-fix
+  # Én kjøring om gangen per repo. queue: max holder alle ventende kjøringer i
+  # kø i stedet for å erstatte dem, opptil 100. En /copilot-fix-instruks går
+  # da ikke tapt så lenge køen ikke er full.
+  # En kommentar starter bare velgeren og har egen gruppe, så den ikke venter
+  # bak en agentkjøring.
+  group: dependabot-copilot-fix${{ github.event_name == 'issue_comment' && format('-kommentar-{0}', github.event.comment.id) || '' }}
   cancel-in-progress: false
+  queue: max
   job-discriminator: ${{ github.run_id }}
 
 max-ai-credits: 1000
@@ -67,7 +82,7 @@ network:
 
 # Velgeren, jobbene, verktøyene, safe-outputs og den felles prompten.
 imports:
-  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@57c09b48b8061f8767ccee70c33d24821eb7863e # v1.1.0
+  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@47fd55b8a61ba73e75079c2b21f84540c402ae11 # v1.2.0
     with:
       ci-start: ready-for-review
 ---
