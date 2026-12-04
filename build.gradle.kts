@@ -31,7 +31,7 @@ dependencies {
         }
     }
 
-    lockConstraintToVersion(dependencyVersion = springBootVersion(), lockToVersion = "4.1.2") {
+    lockConstraintToVersion(dependencyVersion = springBootVersion(), lockToVersion = "4.2.0") {
         // Override every Netty module together: mixing versions breaks the native epoll transport (#811).
         implementation(platform(libs.netty.bom)) {
             because("CVE in lower versions")
