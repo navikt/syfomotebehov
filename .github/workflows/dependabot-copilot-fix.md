@@ -1,17 +1,15 @@
 ---
 name: Dependabot Copilot-fiks
 description: Retter kode og tester i Dependabot-PR-er som automerge v2 har overlatt til et menneske, og pusher rettelsen til PR-branchen.
-intent: Spare utviklere for manuelt migreringsarbeid på major-oppdateringer. Et menneske reviewer diffen og starter CI før merge.
+intent: Spare utviklere for manuelt migreringsarbeid på major-oppdateringer. Gi teamet vurderingen og resultatene fra nattens kontroller før merge.
 labels: [dependabot, copilot-fix]
 engine: copilot
 model: claude-opus-5.5
 
 on:
   schedule:
-    # Tre ganger om dagen, 08:15, 11:15 og 14:15 norsk tid, et kvarter etter
-    # automerge v2. Neste PR i køen starter når en kjøring er ferdig, så den
-    # første kjøringen tar vanligvis alle nye PR-er.
-    - cron: "15 8,11,14 * * 1-5"
+    # Den første runden tar køen. Den andre fanger opp sene PR-er og CI-resultater.
+    - cron: "38 3,5 * * 1-5"
       timezone: "Europe/Oslo"
   # /copilot-fix <instruks> i en PR-kommentar. Velgeren sjekker skrivetilgang.
   slash_command:
@@ -41,7 +39,7 @@ on:
     - name: Velg Dependabot-PR
       # Den delte delen leser outputs fra steget med id select.
       id: select
-      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@10a643af89fc240533e05d9c828f617a187b88ca # v1.3.0
+      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@346177fbc99eea4ecbbe64dad6542ab656370316 # v1.5.0
       with:
         pr-number: ${{ github.event.inputs.pr-number }}
         instruction: ${{ github.event.inputs.instruction }}
@@ -84,9 +82,9 @@ network:
 
 # Velgeren, jobbene, verktøyene, safe-outputs og den felles prompten.
 imports:
-  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@10a643af89fc240533e05d9c828f617a187b88ca # v1.3.0
+  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@346177fbc99eea4ecbbe64dad6542ab656370316 # v1.5.0
     with:
-      ci-start: ready-for-review
+      ci-start: automatic
 ---
 
 ## Bygg og verifiser

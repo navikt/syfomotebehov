@@ -1,0 +1,70 @@
+name: Valider avhengighetsoppdatering
+run-name: "Avhengighetskontroll #${{ inputs.pr-number }} · ${{ inputs.head-sha }} · ${{ inputs.analysis-run }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: Nummer på Dependabot-PR-en.
+        type: string
+        required: true
+      head-sha:
+        description: Commit som skal valideres.
+        type: string
+        required: true
+      analysis-run:
+        description: Kjøringen som vurderte oppdateringen.
+        type: string
+        required: true
+      comment-id:
+        description: Kommentaren som skal få resultatet.
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: dependency-validation-${{ inputs.pr-number }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  validate:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      checks: read
+      contents: read
+      packages: read
+      pull-requests: read
+      security-events: read
+      statuses: read
+    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependency-validation.yaml@346177fbc99eea4ecbbe64dad6542ab656370316 # v1.5.0
+    with:
+      pr-number: ${{ inputs.pr-number }}
+      head-sha: ${{ inputs.head-sha }}
+      profile: gradle-unittest
+
+  report:
+    needs: validate
+    if: always() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      # GitHub requires contents: write to change a PR's draft status.
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: navikt/teamesyfo-github-actions-workflows/actions/dependency-validation-report@346177fbc99eea4ecbbe64dad6542ab656370316 # v1.5.0
+        with:
+          pr-number: ${{ inputs.pr-number }}
+          head-sha: ${{ inputs.head-sha }}
+          analysis-run: ${{ inputs.analysis-run }}
+          comment-id: ${{ inputs.comment-id }}
+          profile: gradle-unittest
+          validated-head: ${{ needs.validate.outputs.head-sha }}
+          validation-result: ${{ needs.validate.result }}
+          build-result: ${{ needs.validate.outputs.build-result }}
+          scan-result: ${{ needs.validate.outputs.scan-result }}
+          checks-result: ${{ needs.validate.outputs.checks-result }}
+          smoke-result: ${{ needs.validate.outputs.smoke-result }}

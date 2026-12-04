@@ -5,8 +5,8 @@ name: Dependabot automerge
 
 on:
   schedule:
-    # Every 30 minutes on weekdays, 07:00–15:30 in Oslo.
-    - cron: "*/30 7-15 * * 1-5"
+    # Every half hour on weekdays, 02:23–06:53 in Oslo.
+    - cron: "23,53 2-6 * * 1-5"
       timezone: "Europe/Oslo"
   workflow_dispatch:
 
@@ -20,9 +20,10 @@ jobs:
       contents: read
       pull-requests: write
       statuses: read
-    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependabot-automerge-v2.yaml@57c09b48b8061f8767ccee70c33d24821eb7863e # v1.1.0
+    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependabot-automerge-v2.yaml@346177fbc99eea4ecbbe64dad6542ab656370316 # v1.5.0
     with:
       # dependabot-copilot-fix analyserer disse PR-ene selv.
       copilot-review: false
+      nightly: true
     secrets:
       AUTOMERGE_APP_PRIVATE_KEY: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}
