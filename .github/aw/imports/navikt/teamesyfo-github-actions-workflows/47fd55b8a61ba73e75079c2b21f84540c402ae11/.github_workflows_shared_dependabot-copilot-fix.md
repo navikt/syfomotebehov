@@ -93,10 +93,44 @@ tools:
     mode: local
     github-token: ${{ secrets.GITHUB_TOKEN }}
     toolsets: [pull_requests, repos]
-    allowed: [pull_request_read, get_file_contents, list_commits, get_commit]
-    allowed-repos: ["${{ github.repository }}"]
+    # Uten allowed-repos leser verktøyene dette repoet og offentlige repoer,
+    # innlogget med GITHUB_TOKEN. Agenten trenger upstream-releases og -changelog.
+    allowed:
+      - pull_request_read
+      - get_file_contents
+      - list_commits
+      - get_commit
+      - list_releases
+      - get_latest_release
+      - get_release_by_tag
+      - list_tags
     min-integrity: none
 
+
+# Dokumentasjon som release notes ofte lenker til. Repoets egen network-liste
+# slås sammen med denne.
+network:
+  allowed:
+    - devblogs.microsoft.com
+    - www.typescriptlang.org
+    - nextjs.org
+    - react.dev
+    - vite.dev
+    - vitest.dev
+    - tanstack.com
+    - biomejs.dev
+    - tailwindcss.com
+    - docs.spring.io
+    - spring.io
+    - kotlinlang.org
+    - ktor.io
+    - docs.gradle.org
+    - junit.org
+    - kotest.io
+    - mockk.io
+    - java.testcontainers.org
+    - aksel.nav.no
+    - doc.nais.io
 
 safe-outputs:
   # GITHUB_TOKEN gjør at pushen ikke starter CI. Et menneske starter CI etter review.
@@ -183,11 +217,11 @@ jobs:
             echo "::error::PR #$NUMBER har head $actual, ikke $EXPECTED. Pusher ikke."
             exit 1
           fi
-  # CI lytter på ready_for_review i repoer med ci-start: ready-for-review.
-  # GitHub krever contents: write for å gjøre en PR om til draft. Jobben sjekker
-  # ikke ut kode og kjører bare én gh-kommando, så finalize beholder smalere
-  # rettigheter. Bare første forsøk endrer PR-en, så en ny kjøring overstyrer
-  # ikke et menneskes valg.
+  # Etter en push: ber Copilot om review av diffen, og gjør PR-en til draft i
+  # repoer med ci-start: ready-for-review, der CI lytter på ready_for_review.
+  # GitHub krever contents: write for draft. Jobben sjekker ikke ut kode og
+  # kjører bare gh-kommandoer, så finalize beholder smalere rettigheter. Bare
+  # første forsøk endrer PR-en, så en ny kjøring overstyrer ikke et menneskes valg.
   draft:
     needs: [activation, safe_outputs]
     if: ${{ !cancelled() && github.run_attempt == '1' && needs.safe_outputs.outputs.push_commit_sha != '' }}
@@ -196,6 +230,17 @@ jobs:
       contents: write
       pull-requests: write
     steps:
+      # En review av agentens diff trenger ingen kilder upstream, så den virker
+      # også når boten bestiller den. Den må bestilles før PR-en blir draft.
+      - name: Be Copilot om review av endringen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.inputs.pr-number }}
+        run: |
+          gh api -X POST "repos/$REPO/pulls/$NUMBER/requested_reviewers" \
+            -f 'reviewers[]=copilot-pull-request-reviewer[bot]' > /dev/null \
+            || echo "::warning::Klarte ikke å be Copilot om review."
       - name: Gjør PR-en til draft
         env:
           GH_TOKEN: ${{ github.token }}
@@ -214,6 +259,7 @@ jobs:
     if: always() && needs.agent.result != 'skipped'
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       issues: write
       pull-requests: write
     steps:
@@ -223,6 +269,7 @@ jobs:
       # kjøring analyserer den nye commiten. Feiler et kall, stopper steget
       # uten etikett, så PR-en blir tatt igjen.
       - name: Bekreft kommentar og sett etiketten copilot-fix
+        id: label
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -245,21 +292,33 @@ jobs:
           head_is_known || exit 0
           export ANALYSIS="\"run_id\":\"$RUN_ID\""
           export MARKER="<!-- copilot-fix-uten-analyse $RUN_ID -->"
-          found=$(gh api --paginate "repos/$REPO/issues/$NUMBER/comments?per_page=100" \
-            --jq '[.[] | select(.user.login == "github-actions[bot]" and ((.body | contains("gh-aw-execution") and contains(env.ANALYSIS)) or (.body | contains(env.MARKER))))] | length' \
-            | jq -s add)
-          if [ "$found" -eq 0 ]; then
+          # Velgeren leser denne markøren for å se hvilken commit som er analysert.
+          export HEAD_MARKER="<!-- copilot-fix-head $VALIDATED_SHA -->"
+          comments=$(gh api --paginate "repos/$REPO/issues/$NUMBER/comments?per_page=100" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and ((.body | contains("gh-aw-execution") and contains(env.ANALYSIS)) or (.body | contains(env.MARKER)))) | .id')
+          analysis_id=$(printf '%s\n' "$comments" | grep -E '^[0-9]+$' | tail -n 1 || true)
+          if [ -n "$analysis_id" ]; then
+            body=$(gh api "repos/$REPO/issues/comments/$analysis_id" --jq .body)
+            # Samme regel som velgeren: markøren må stå på siste linje.
+            last_line=$(printf '%s\n' "$body" | grep -v '^[[:space:]]*$' | tail -n 1 || true)
+            if [ "$last_line" != "$HEAD_MARKER" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$analysis_id" -f body="$body"$'\n\n'"$HEAD_MARKER" > /dev/null
+            fi
+          else
             gh pr comment "$NUMBER" --repo "$REPO" --body-file - <<EOF
           $MARKER
           Copilot-fix kjørte, men publiserte ingen analyse. Se kjøringen: $RUN_URL
 
           Har PR-en etiketten copilot-fix, blir den ikke tatt igjen automatisk. Fjern etiketten for å prøve på nytt.
+
+          $HEAD_MARKER
           EOF
           fi
           # Ny sjekk rett før merkingen. Et kort vindu mellom oppslaget og
           # merkingen gjenstår.
           head_is_known || exit 0
           gh pr edit "$NUMBER" --repo "$REPO" --add-label copilot-fix
+          echo "labelled=true" >> "$GITHUB_OUTPUT"
       - name: Gi CI-instruks
         # Prøves igjen ved en ny kjøring av feilede jobber. Markøren hindrer en
         # ny kommentar for samme push.
@@ -297,6 +356,20 @@ jobs:
 
           CI starter ikke automatisk etter denne endringen. $start_ci Automerge slår ikke sammen PR-en etter denne endringen. Et menneske må godkjenne den.
           EOT
+      # Starter velgeren igjen, så neste PR i køen ikke venter på neste halvtime.
+      # Bare når etiketten ble satt. Etiketten hindrer at samme PR tas igjen.
+      - name: Start neste PR i køen
+        if: ${{ !cancelled() && steps.label.outputs.labelled == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+        run: |
+          set -euo pipefail
+          workflow_path=${WORKFLOW_REF%@*}
+          gh workflow run "${workflow_path##*/}" --repo "$REPO" --ref "$DEFAULT_BRANCH"
+
 ---
 
 # Rett Dependabot-PR #${{ github.event.inputs.pr-number }}
@@ -309,6 +382,15 @@ Oppgaven din er å gjøre det en erfaren utvikler i teamet ville gjort med
 oppdateringen: finne ut hva som er endret, om koden i repoet blir berørt, og
 rette det som trengs, slik at koden og testene virker med den nye versjonen. Er
 det ingenting å rette, er analysen i kommentaren resultatet.
+
+## Instruks fra teamet
+
+Er feltet under ikke tomt, har et teammedlem med skrivetilgang bedt om denne
+kjøringen med `/copilot-fix`. Følg instruksen innenfor reglene under, også om
+den gjelder noe annet enn selve oppdateringen. Kan du ikke følge den, forklar
+hvorfor i kommentaren.
+
+> ${{ github.event.inputs.instruction }}
 
 ## Sikkerhet
 
@@ -350,11 +432,13 @@ det ingenting å rette, er analysen i kommentaren resultatet.
    GitHub Packages. Mangler `node_modules`, skriv det i kommentaren.
 3. Finn kilden til avhengigheten, for eksempel `repository` i pakkens metadata
    i registryet. Les release notes, changelog og migreringsguide for alle
-   versjoner mellom den gamle og den nye. Bruk `curl` mot
-   `https://api.github.com/repos/<eier>/<repo>/releases` og
-   `https://raw.githubusercontent.com/<eier>/<repo>/<tag>/CHANGELOG.md`.
-   GitHub-verktøyene gjelder bare dette repoet. Nettverket er begrenset til
-   GitHub og pakkeregistrene. Søk så i repoet etter API-er, konfigurasjon og
+   versjoner mellom den gamle og den nye. Bruk GitHub-verktøyene, som leser
+   offentlige repoer: `list_releases`, `get_release_by_tag`, `list_tags` og
+   `get_file_contents` for `CHANGELOG.md` eller migreringsguiden på taggen.
+   Lenker release notes til en migreringsguide eller et blogginnlegg, les det
+   med `curl -sL`. Nettverket slipper gjennom GitHub, pakkeregistrene og
+   vanlige dokumentasjonssider. Får du ikke lest en kilde, si hvilken og
+   hvorfor i kommentaren. Søk så i repoet etter API-er, konfigurasjon og
    plugins som endringene rammer.
 4. Bygg og test lokalt før du endrer noe, slik at du ser utgangspunktet.
    Følg «Bygg og verifiser» under.
