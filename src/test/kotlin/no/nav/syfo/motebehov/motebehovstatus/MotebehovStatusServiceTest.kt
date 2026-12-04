@@ -18,12 +18,15 @@ import no.nav.syfo.testhelper.UserConstants
 import no.nav.syfo.varsel.VarselServiceTest.Companion.userFnr
 import org.assertj.core.api.Assertions.assertThat
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.test.annotation.DirtiesContext
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
 
 @SpringBootTest(classes = [LocalApplication::class])
 @ApplyExtension(SpringExtension::class)
+// Spring Framework 7.1 no longer shares this context with IntegrationTest subclasses; close it so MockOAuth2Server releases its port.
+@DirtiesContext
 class MotebehovStatusServiceTest :
     DescribeSpec({
 
