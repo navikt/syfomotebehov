@@ -398,5 +398,6 @@ class DialogmoteStatusServiceTest : IntegrationTest() {
             false,
             false,
             false,
+            null,
         )
 }

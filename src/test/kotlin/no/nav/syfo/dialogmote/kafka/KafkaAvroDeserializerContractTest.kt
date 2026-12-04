@@ -42,6 +42,7 @@ class KafkaAvroDeserializerContractTest :
                         true,
                         false,
                         false,
+                        listOf("TIDSPUNKT", "STED"),
                     )
 
                 val serialized = serializer.serialize("synthetic-dialogmote-status", expected)
@@ -55,6 +56,7 @@ class KafkaAvroDeserializerContractTest :
                 actual.getPersonIdent() shouldBe expected.getPersonIdent()
                 actual.getVirksomhetsnummer() shouldBe expected.getVirksomhetsnummer()
                 actual.getArbeidstaker() shouldBe expected.getArbeidstaker()
+                actual.getDialogmoteEndringer() shouldBe expected.getDialogmoteEndringer()
             }
         }
     })
