@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       instruction:
-        description: Ekstra instruks fra /copilot-fix. Settes av velgeren.
+        description: Ekstra instruks fra /copilot-fix eller en manuell start. Virker bare sammen med pr-number.
         required: false
         type: string
       pr-number:
@@ -39,7 +39,7 @@ on:
     - name: Velg Dependabot-PR
       # Den delte delen leser outputs fra steget med id select.
       id: select
-      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@47fd55b8a61ba73e75079c2b21f84540c402ae11 # v1.2.0
+      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@10a643af89fc240533e05d9c828f617a187b88ca # v1.3.0
       with:
         pr-number: ${{ github.event.inputs.pr-number }}
         instruction: ${{ github.event.inputs.instruction }}
@@ -82,7 +82,7 @@ network:
 
 # Velgeren, jobbene, verktøyene, safe-outputs og den felles prompten.
 imports:
-  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@47fd55b8a61ba73e75079c2b21f84540c402ae11 # v1.2.0
+  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@10a643af89fc240533e05d9c828f617a187b88ca # v1.3.0
     with:
       ci-start: ready-for-review
 ---
