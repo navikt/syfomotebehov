@@ -82,6 +82,34 @@ class BearerAuthHttpIntegrationTest : IntegrationTest() {
                 response.body() shouldContain "\"visMotebehov\":false"
             }
 
+            it("accepts bearer token from motebehov-microfrontend for motebehov status") {
+                val response =
+                    get(
+                        path = "/api/v4/arbeidstaker/motebehov",
+                        headers =
+                            mapOf(
+                                HttpHeaders.AUTHORIZATION to "Bearer ${tokenXBearerToken(clientId = "motebehov-microfrontend")}",
+                            ),
+                    )
+
+                response.statusCode() shouldBe 200
+                response.body() shouldContain "\"visMotebehov\":false"
+            }
+
+            it("rejects bearer token from motebehov-microfrontend for ferdigstill motebehov") {
+                val response =
+                    post(
+                        path = "/api/v4/arbeidstaker/motebehov/ferdigstill",
+                        headers =
+                            mapOf(
+                                HttpHeaders.AUTHORIZATION to "Bearer ${tokenXBearerToken(clientId = "motebehov-microfrontend")}",
+                                HttpHeaders.CONTENT_TYPE to "application/json",
+                            ),
+                    )
+
+                response.statusCode() shouldBe 403
+            }
+
             it("returns a sanitized bad request for an invalid V5 narmesteLederId path") {
                 val invalidNarmesteLederId = "not-a-uuid"
                 val response =
@@ -131,12 +159,23 @@ class BearerAuthHttpIntegrationTest : IntegrationTest() {
     private fun get(
         path: String,
         headers: Map<String, String>,
+    ): HttpResponse<String> = send(path, headers) { GET() }
+
+    private fun post(
+        path: String,
+        headers: Map<String, String>,
+    ): HttpResponse<String> = send(path, headers) { POST(HttpRequest.BodyPublishers.noBody()) }
+
+    private fun send(
+        path: String,
+        headers: Map<String, String>,
+        requestMethod: HttpRequest.Builder.() -> HttpRequest.Builder,
     ): HttpResponse<String> {
         val requestBuilder =
             HttpRequest
                 .newBuilder()
                 .uri(URI.create("http://localhost:$localServerPort$contextPath$path"))
-                .GET()
+                .requestMethod()
 
         headers.forEach { (name, value) ->
             requestBuilder.header(name, value)
@@ -145,17 +184,17 @@ class BearerAuthHttpIntegrationTest : IntegrationTest() {
         return httpClient.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString())
     }
 
-    private fun tokenXBearerToken(): String =
+    private fun tokenXBearerToken(clientId: String = "dialogmote-frontend"): String =
         mockOAuth2Server
             .issueToken(
                 issuerId = "tokenx",
-                subject = "dialogmote-frontend",
+                subject = clientId,
                 audience = "clientID",
                 claims =
                     mapOf(
                         "acr" to "idporten-loa-high",
                         "pid" to ARBEIDSTAKER_FNR,
-                        "client_id" to "dialogmote-frontend",
+                        "client_id" to clientId,
                     ),
             ).serialize()
 
