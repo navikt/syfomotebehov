@@ -282,7 +282,9 @@ jobs:
     needs: [pre_activation]
     if: needs.pre_activation.outputs.pr_number != ''
     runs-on: ubuntu-latest
+    # GitHub krever contents: write for å endre draft-status. Denne jobben sjekker bare PR-metadata.
     permissions:
+      contents: write
       pull-requests: write
     outputs:
       head_sha: ${{ needs.pre_activation.outputs.head_sha }}

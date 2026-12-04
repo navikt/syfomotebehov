@@ -38,7 +38,7 @@ jobs:
       pull-requests: read
       security-events: read
       statuses: read
-    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependency-validation.yaml@d089b3403ed1317024f5d4016c95b5c5ffc71f21
+    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependency-validation.yaml@8fe62403feb3e92a0f33c7e335f77a68fe1a811b
     with:
       pr-number: ${{ inputs.pr-number }}
       head-sha: ${{ inputs.head-sha }}
@@ -51,10 +51,11 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: read
-      contents: read
+      # GitHub requires contents: write to change a PR's draft status.
+      contents: write
       pull-requests: write
     steps:
-      - uses: navikt/teamesyfo-github-actions-workflows/actions/dependency-validation-report@d089b3403ed1317024f5d4016c95b5c5ffc71f21
+      - uses: navikt/teamesyfo-github-actions-workflows/actions/dependency-validation-report@8fe62403feb3e92a0f33c7e335f77a68fe1a811b
         with:
           pr-number: ${{ inputs.pr-number }}
           head-sha: ${{ inputs.head-sha }}
