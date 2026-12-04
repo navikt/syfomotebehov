@@ -8,8 +8,10 @@ model: claude-opus-5.5
 
 on:
   schedule:
-    # Kl. :15 og :45, et kvarter etter automerge v2, så Copilot rekker å reviewe.
-    - cron: "15,45 7-15 * * 1-5"
+    # Tre ganger om dagen, 08:15, 11:15 og 14:15 norsk tid, et kvarter etter
+    # automerge v2. Neste PR i køen starter når en kjøring er ferdig, så den
+    # første kjøringen tar vanligvis alle nye PR-er.
+    - cron: "15 8,11,14 * * 1-5"
       timezone: "Europe/Oslo"
   # /copilot-fix <instruks> i en PR-kommentar. Velgeren sjekker skrivetilgang.
   slash_command:
