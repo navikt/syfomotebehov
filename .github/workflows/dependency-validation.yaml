@@ -38,7 +38,7 @@ jobs:
       pull-requests: read
       security-events: read
       statuses: read
-    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependency-validation.yaml@abb6891e1073717013e243a52f24f69c8993d3b4 # v1.6.2
+    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependency-validation.yaml@a65171b42738c797df54678ead71289625a25915 # v1.6.3
     with:
       pr-number: ${{ inputs.pr-number }}
       head-sha: ${{ inputs.head-sha }}
@@ -55,7 +55,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: navikt/teamesyfo-github-actions-workflows/actions/dependency-validation-report@abb6891e1073717013e243a52f24f69c8993d3b4 # v1.6.2
+      - uses: navikt/teamesyfo-github-actions-workflows/actions/dependency-validation-report@a65171b42738c797df54678ead71289625a25915 # v1.6.3
         with:
           pr-number: ${{ inputs.pr-number }}
           head-sha: ${{ inputs.head-sha }}

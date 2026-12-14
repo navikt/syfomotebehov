@@ -314,6 +314,7 @@ jobs:
     outputs:
       head_sha: ${{ needs.pre_activation.outputs.head_sha }}
       ci_start: ${{ steps.mode.outputs.ci_start }}
+      converted: ${{ steps.draft.outputs.converted }}
     steps:
       - name: Velg CI-start
         id: mode
@@ -321,6 +322,7 @@ jobs:
           CI_START: ${{ github.aw.import-inputs.ci-start }}
         run: echo "ci_start=$CI_START" >> "$GITHUB_OUTPUT"
       - name: Sett PR-en til utkast før nattlig vurdering
+        id: draft
         if: steps.mode.outputs.ci_start == 'automatic'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -335,7 +337,10 @@ jobs:
           jq -e --arg sha "$HEAD_SHA" --arg base "$BASE" '.state == "open" and .head.sha == $sha and
             .user.login == "dependabot[bot]" and .head.repo.id == .base.repo.id and .base.ref == $base and
             (.head.ref | startswith("dependabot/"))' <<< "$pr" >/dev/null
-          if ! jq -e .draft <<< "$pr" >/dev/null; then gh pr ready "$NUMBER" --repo "$REPO" --undo; fi
+          if ! jq -e .draft <<< "$pr" >/dev/null; then
+            gh pr ready "$NUMBER" --repo "$REPO" --undo
+            echo "converted=true" >> "$GITHUB_OUTPUT"
+          fi
   # Gjør endringene fra begge transportene lesbare før safe_outputs får pushe.
   # Ved en manifestendring må de beskrive nøyaktig samme tre.
   package_guard:
@@ -852,6 +857,48 @@ jobs:
               }
               throw error
             }
+  # Flytter Dependabot PR-en mens agenten jobber, pusher workflowen ingenting,
+  # og overleveringen stopper uten etikett. Denne kjøringen gjorde PR-en til
+  # draft, og som draft uten etikett hoppes den over av både v2 og velgeren.
+  # Den gjøres derfor klar igjen, så den nye commiten går gjennom vanlig flyt.
+  # Velgeren som finalize starter, venter i concurrency-gruppen til hele denne
+  # kjøringen, også denne jobben, er ferdig.
+  restore_ready:
+    needs: [validated, night_validation]
+    # Leser bare PR-metadata, så PR-en kommer tilbake også når agenten feilet.
+    detection-gate: status-only
+    if: ${{ !cancelled() && needs.validated.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # GitHub krever contents: write for å endre draft-status. Jobben sjekker bare PR-metadata.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Gjør PR-en klar igjen hvis Dependabot har flyttet den
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.inputs.pr-number }}
+          ANALYSED: ${{ needs.validated.outputs.head_sha }}
+          # Bare en PR som denne kjøringen gjorde til draft.
+          CONVERTED: ${{ needs.validated.outputs.converted }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          [ "$CONVERTED" = true ] || exit 0
+          [[ "$NUMBER" =~ ^[1-9][0-9]*$ && "$ANALYSED" =~ ^[0-9a-f]{40}$ ]]
+          pr=$(gh api "repos/$REPO/pulls/$NUMBER")
+          moved=$(jq --arg sha "$ANALYSED" --arg base "$BASE" '.state == "open" and .draft and
+            .user.login == "dependabot[bot]" and .base.ref == $base and .head.sha != $sha and
+            ([.labels[].name] | index("copilot-fix") | not)' <<< "$pr")
+          [ "$moved" = true ] || exit 0
+          # En commit fra agenten eller et menneske betyr at noen andre har tatt over PR-en.
+          others=$(gh api --paginate "repos/$REPO/pulls/$NUMBER/commits?per_page=100" \
+            --jq '.[] | select(.author.login != "dependabot[bot]") | .sha')
+          [ -z "$others" ] || exit 0
+          gh pr ready "$NUMBER" --repo "$REPO"
+          echo "::notice::Dependabot flyttet PR #$NUMBER under vurderingen. PR-en er klar igjen, og den nye commiten vurderes i en senere kjøring."
   finalize:
     # Venter på jobbene som kommenterer eller pusher etter agenten.
     needs: [activation, validated, agent, detection, package_guard, package_guard_report, head_guard, safe_outputs, lockfile_push, ci_instruction, night_validation]
