@@ -20,7 +20,7 @@ jobs:
       contents: read
       pull-requests: write
       statuses: read
-    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependabot-automerge-v2.yaml@5826731dc04348a4e554565c6f4647002a6bb0af # v1.6.0
+    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/dependabot-automerge-v2.yaml@93f6a2c50068f1a289e5026e9f4a920e3bf6d24b # v1.6.1
     with:
       # dependabot-copilot-fix analyserer disse PR-ene selv.
       copilot-review: false
