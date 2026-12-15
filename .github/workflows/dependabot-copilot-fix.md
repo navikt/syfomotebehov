@@ -4,7 +4,7 @@ description: Retter kode og tester i Dependabot-PR-er som automerge v2 har overl
 intent: Spare utviklere for manuelt migreringsarbeid på major-oppdateringer. Gi teamet vurderingen og resultatene fra nattens kontroller før merge.
 labels: [dependabot, copilot-fix]
 engine: copilot
-model: claude-opus-5.5
+model: gpt-6.3-astra
 
 on:
   schedule:
@@ -40,7 +40,7 @@ on:
     - name: Velg Dependabot-PR
       # Den delte delen leser outputs fra steget med id select.
       id: select
-      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@d4269132a502486fd9389a71081c0480dd3cf12f # v1.7.0
+      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@db90f9067a7f985012a727199b48a78b46f4eaee # v1.8.1
       with:
         pr-number: ${{ github.event.inputs.pr-number }}
         instruction: ${{ github.event.inputs.instruction }}
@@ -83,7 +83,7 @@ network:
 
 # Velgeren, jobbene, verktøyene, safe-outputs og den felles prompten.
 imports:
-  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@d4269132a502486fd9389a71081c0480dd3cf12f # v1.7.0
+  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@db90f9067a7f985012a727199b48a78b46f4eaee # v1.8.1
     with:
       ci-start: automatic
 ---
