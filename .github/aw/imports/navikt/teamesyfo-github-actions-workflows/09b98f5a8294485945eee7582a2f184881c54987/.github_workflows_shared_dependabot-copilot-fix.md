@@ -158,8 +158,14 @@ pre-agent-steps:
         for manifest in "${manifests[@]}"; do git cat-file blob "$HEAD_SHA:$manifest" > "$manifest"; done
         GITHUB_OUTPUT=/dev/null bash "$tools/lockfile.sh" "$tool" "$lock" "${manifests[@]}" || skip "Kunne ikke gjenskape lockfila."
       fi
-      [ "$(git hash-object --no-filters -- "$lock")" = "$(git rev-parse "$HEAD_SHA:$lock")" ] \
-        || skip "Lockfila avviker fra det betrodde pakkeoppsettet."
+      if [ "$(git hash-object --no-filters -- "$lock")" != "$(git rev-parse "$HEAD_SHA:$lock")" ]; then
+        # Vis hva som skiller, så årsaken kan finnes. Lockfila fra PR-en
+        # installeres aldri.
+        git cat-file blob "$HEAD_SHA:$lock" > "$tmp/pr-lockfile"
+        echo "Lockfila fra PR-en (-) mot den gjenskapte (+), høyst 80 linjer:"
+        { diff -u "$tmp/pr-lockfile" "$lock" || true; } | { grep -E '^[-+][^-+]' || true; } | head -n 80 || true
+        skip "Lockfila avviker fra det betrodde pakkeoppsettet."
+      fi
       if [ "$tool" = pnpm ]; then
         ruby "$tools/check-pnpm-config.rb" || skip "pnpm-oppsettet støttes ikke."
         pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile || skip "pnpm-installasjonen feilet."
