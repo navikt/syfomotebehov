@@ -1,5 +1,5 @@
-# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"00c9488ecd9b46500e82851e8288f147b4f26b4ad6926ca425dc2467b5bd3166","body_hash":"e5a681c0ac66cb073b123b41d0ac6827069816b389262bab55c259c9b6cde569","compiler_version":"v1.2.2","strict":true,"agent_id":"copilot","agent_model":"claude-opus-5.5","engine_versions":{"copilot":"1.0.103"}}
-# gh-aw-manifest: {"version":1,"secrets":["GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-java","sha":"77dd5b2ce225ea11469928ac317850245a74ae78","version":"v6.2.0"},{"repo":"actions/setup-node","sha":"949feb2413d6458794dcd2491c4babbbce0c15c1","version":"v7.1.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"53d0749e19424a918acd82b4d140264ce48f2f14","version":"v1.2.2"},{"repo":"navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix","sha":"a65171b42738c797df54678ead71289625a25915","version":"v1.6.3"}],"plugins":["navikt/grillmester/plugin@ead689cb3e9fd22e0401e8b0cd53e7fdbfdbbd9d"],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11","digest":"sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11","digest":"sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11","digest":"sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.6","digest":"sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc","pinned_image":"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc"},{"image":"ghcr.io/github/github-mcp-server:v2.1.0","digest":"sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a","pinned_image":"ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","get_latest_release","get_release_by_tag","list_commits","list_releases","list_tags","pull_request_read"]},{"name":"safeoutputs","tools":["add_comment","noop","push_to_pull_request_branch"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
+# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"6789ed3bb18d51ec427a1e23d85b69b532fbffe43375b94d22ebd5be590392ce","body_hash":"e5a681c0ac66cb073b123b41d0ac6827069816b389262bab55c259c9b6cde569","compiler_version":"v1.2.2","strict":true,"agent_id":"copilot","agent_model":"claude-opus-5.5","engine_versions":{"copilot":"1.0.103"}}
+# gh-aw-manifest: {"version":1,"secrets":["GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-java","sha":"77dd5b2ce225ea11469928ac317850245a74ae78","version":"v6.2.0"},{"repo":"actions/setup-node","sha":"949feb2413d6458794dcd2491c4babbbce0c15c1","version":"v7.1.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"53d0749e19424a918acd82b4d140264ce48f2f14","version":"v1.2.2"},{"repo":"navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix","sha":"d4269132a502486fd9389a71081c0480dd3cf12f","version":"v1.7.0"}],"plugins":["navikt/grillmester/plugin@ead689cb3e9fd22e0401e8b0cd53e7fdbfdbbd9d"],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11","digest":"sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11","digest":"sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11","digest":"sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.6","digest":"sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc","pinned_image":"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc"},{"image":"ghcr.io/github/github-mcp-server:v2.1.0","digest":"sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a","pinned_image":"ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","get_latest_release","get_release_by_tag","list_commits","list_releases","list_tags","pull_request_read"]},{"name":"safeoutputs","tools":["add_comment","noop","push_to_pull_request_branch"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
 # This file was automatically generated by gh-aw (v1.2.2). DO NOT EDIT. To debug this workflow, load the skill at https://github.com/github/gh-aw/blob/main/debug.md
 #
 #    ___                   _   _
@@ -29,7 +29,7 @@
 #
 # Resolved workflow manifest:
 #   Imports:
-#     - navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@a65171b42738c797df54678ead71289625a25915
+#     - navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@d4269132a502486fd9389a71081c0480dd3cf12f
 #
 # Secrets used:
 #   - GH_AW_DEFAULT_OTLP_ENDPOINT
@@ -46,7 +46,7 @@
 #   - actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
 #   - actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
 #   - github/gh-aw-actions/setup@53d0749e19424a918acd82b4d140264ce48f2f14 # v1.2.2
-#   - navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@a65171b42738c797df54678ead71289625a25915 # v1.6.3
+#   - navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@d4269132a502486fd9389a71081c0480dd3cf12f # v1.7.0
 #
 # Container images used:
 #   - ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e
@@ -75,7 +75,7 @@ on:
   # steps: # Steps injected into pre-activation job
   # - id: select
   # name: Velg Dependabot-PR
-  # uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@a65171b42738c797df54678ead71289625a25915
+  # uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@d4269132a502486fd9389a71081c0480dd3cf12f
   # with:
   # instruction: ${{ github.event.inputs.instruction }}
   # pr-number: ${{ github.event.inputs.pr-number }}
@@ -121,6 +121,7 @@ jobs:
     name: activation
     needs:
       - pre_activation
+      - reset_conflicts
       - validated
     if: "needs.pre_activation.outputs.activated == 'true' && ((github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && needs.pre_activation.outputs.pr_number != '') && ((github.event_name == 'issue_comment') && (github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/copilot-fix ') || startsWith(github.event.comment.body, '/copilot-fix\n') || startsWith(github.event.comment.body, '/copilot-fix\r') || github.event.comment.body == '/copilot-fix') && github.event.issue.pull_request != null) || !(github.event_name == 'issue_comment')))"
     runs-on: ubuntu-slim
@@ -1951,6 +1952,7 @@ jobs:
       - night_validation
       - package_guard
       - package_guard_report
+      - reset_conflicts
       - restore_ready
       - safe_outputs
       - validated
@@ -1971,9 +1973,9 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
-      GH_AW_JOB_DISPLAY_NAMES: "{\"activation\":\"activation\",\"agent\":\"agent\",\"ci_instruction\":\"ci_instruction\",\"conclusion\":\"conclusion\",\"detection\":\"detection\",\"draft\":\"draft\",\"finalize\":\"finalize\",\"head_guard\":\"head_guard\",\"lockfile_push\":\"lockfile_push\",\"night_validation\":\"night_validation\",\"package_guard\":\"package_guard\",\"package_guard_report\":\"package_guard_report\",\"pre_activation\":\"pre_activation\",\"restore_ready\":\"restore_ready\",\"safe_outputs\":\"safe_outputs\",\"validated\":\"validated\"}"
-      GH_AW_JOB_RESULTS: "{\"activation\":{\"result\":\"${{ needs.activation.result }}\"},\"agent\":{\"result\":\"${{ needs.agent.result }}\"},\"ci_instruction\":{\"result\":\"${{ needs.ci_instruction.result }}\"},\"detection\":{\"result\":\"${{ needs.detection.result }}\"},\"draft\":{\"result\":\"${{ needs.draft.result }}\"},\"finalize\":{\"result\":\"${{ needs.finalize.result }}\"},\"head_guard\":{\"result\":\"${{ needs.head_guard.result }}\"},\"lockfile_push\":{\"result\":\"${{ needs.lockfile_push.result }}\"},\"night_validation\":{\"result\":\"${{ needs.night_validation.result }}\"},\"package_guard\":{\"result\":\"${{ needs.package_guard.result }}\"},\"package_guard_report\":{\"result\":\"${{ needs.package_guard_report.result }}\"},\"restore_ready\":{\"result\":\"${{ needs.restore_ready.result }}\"},\"safe_outputs\":{\"result\":\"${{ needs.safe_outputs.result }}\"},\"validated\":{\"result\":\"${{ needs.validated.result }}\"}}"
-      GH_AW_JOB_TIMING_ELIGIBLE: "{\"activation\":true,\"agent\":true,\"ci_instruction\":true,\"conclusion\":true,\"detection\":true,\"draft\":true,\"finalize\":true,\"head_guard\":true,\"lockfile_push\":true,\"night_validation\":true,\"package_guard\":true,\"package_guard_report\":true,\"pre_activation\":true,\"restore_ready\":true,\"safe_outputs\":true,\"validated\":true}"
+      GH_AW_JOB_DISPLAY_NAMES: "{\"activation\":\"activation\",\"agent\":\"agent\",\"ci_instruction\":\"ci_instruction\",\"conclusion\":\"conclusion\",\"detection\":\"detection\",\"draft\":\"draft\",\"finalize\":\"finalize\",\"head_guard\":\"head_guard\",\"lockfile_push\":\"lockfile_push\",\"night_validation\":\"night_validation\",\"package_guard\":\"package_guard\",\"package_guard_report\":\"package_guard_report\",\"pre_activation\":\"pre_activation\",\"reset_conflicts\":\"reset_conflicts\",\"restore_ready\":\"restore_ready\",\"safe_outputs\":\"safe_outputs\",\"validated\":\"validated\"}"
+      GH_AW_JOB_RESULTS: "{\"activation\":{\"result\":\"${{ needs.activation.result }}\"},\"agent\":{\"result\":\"${{ needs.agent.result }}\"},\"ci_instruction\":{\"result\":\"${{ needs.ci_instruction.result }}\"},\"detection\":{\"result\":\"${{ needs.detection.result }}\"},\"draft\":{\"result\":\"${{ needs.draft.result }}\"},\"finalize\":{\"result\":\"${{ needs.finalize.result }}\"},\"head_guard\":{\"result\":\"${{ needs.head_guard.result }}\"},\"lockfile_push\":{\"result\":\"${{ needs.lockfile_push.result }}\"},\"night_validation\":{\"result\":\"${{ needs.night_validation.result }}\"},\"package_guard\":{\"result\":\"${{ needs.package_guard.result }}\"},\"package_guard_report\":{\"result\":\"${{ needs.package_guard_report.result }}\"},\"reset_conflicts\":{\"result\":\"${{ needs.reset_conflicts.result }}\"},\"restore_ready\":{\"result\":\"${{ needs.restore_ready.result }}\"},\"safe_outputs\":{\"result\":\"${{ needs.safe_outputs.result }}\"},\"validated\":{\"result\":\"${{ needs.validated.result }}\"}}"
+      GH_AW_JOB_TIMING_ELIGIBLE: "{\"activation\":true,\"agent\":true,\"ci_instruction\":true,\"conclusion\":true,\"detection\":true,\"draft\":true,\"finalize\":true,\"head_guard\":true,\"lockfile_push\":true,\"night_validation\":true,\"package_guard\":true,\"package_guard_report\":true,\"pre_activation\":true,\"reset_conflicts\":true,\"restore_ready\":true,\"safe_outputs\":true,\"validated\":true}"
       GH_AW_RUNTIME_FEATURES: ${{ vars.GH_AW_RUNTIME_FEATURES }}
     outputs:
       noop_comment_body: ${{ steps.noop.outputs.noop_comment_body }}
@@ -3293,6 +3295,7 @@ jobs:
       matched_command: ${{ steps.check_command_position.outputs.matched_command }}
       pr_number: "${{ steps.select.outputs.pr_number }}"
       previous_fix: "${{ steps.select.outputs.previous_fix }}"
+      resets: "${{ steps.select.outputs.resets }}"
       review_id: "${{ steps.select.outputs.review_id }}"
       select_result: ${{ steps.select.outcome }}
       setup-parent-span-id: ${{ steps.setup.outputs.parent-span-id || steps.setup.outputs.span-id }}
@@ -3330,10 +3333,84 @@ jobs:
             await main();
       - name: Velg Dependabot-PR
         id: select
-        uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@a65171b42738c797df54678ead71289625a25915 # v1.6.3
+        uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@d4269132a502486fd9389a71081c0480dd3cf12f # v1.7.0
         with:
           instruction: ${{ github.event.inputs.instruction }}
           pr-number: ${{ github.event.inputs.pr-number }}
+
+  reset_conflicts:
+    name: reset_conflicts
+    needs: pre_activation
+    if: needs.pre_activation.outputs.resets != '' || needs.pre_activation.outputs.pr_number != ''
+    runs-on: ubuntu-latest
+    # Permissions for the reset_conflicts job (workflow permissions default to none).
+    permissions:
+      contents: write # Create or update repository contents.
+      pull-requests: write # Create or update pull requests and review comments.
+    timeout-minutes: 5
+    steps:
+      - name: Configure GH_HOST for enterprise compatibility
+        id: ghes-host-config
+        shell: bash
+        run: | # zizmor: ignore[github-env] - GITHUB_SERVER_URL is set by GitHub Actions, not user input.
+          # Derive GH_HOST from GITHUB_SERVER_URL so the gh CLI targets the correct
+          # GitHub instance (GHES/GHEC). On github.com this is a harmless no-op.
+          GH_HOST="${GITHUB_SERVER_URL#https://}"
+          GH_HOST="${GH_HOST#http://}"
+          echo "GH_HOST=${GH_HOST}" >> "$GITHUB_ENV"
+      - name: Sett PR-er med konflikt tilbake til Dependabots commit
+        if: needs.pre_activation.outputs.resets != ''
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESETS: ${{ needs.pre_activation.outputs.resets }}
+        with:
+          script: |
+            const {owner, repo} = context.repo
+            const base = context.payload.repository.default_branch
+            if (context.ref !== 'refs/heads/' + base) throw new Error('Tilbakestilling krever en kjøring fra default-branchen.')
+            const resets = JSON.parse(process.env.RESETS)
+            if (!Array.isArray(resets) || resets.length > 10) throw new Error('Ugyldig liste over PR-er å tilbakestille.')
+            const sha = /^[0-9a-f]{40}$/
+            const branch = /^dependabot\/[A-Za-z0-9._/@+-]+$/
+            const {data: repository} = await github.rest.repos.get({owner, repo})
+            let failed = 0
+            for (const {number, ref, head, target} of resets) {
+              try {
+                if (!Number.isInteger(number) || number < 1 || !branch.test(ref) || !sha.test(head) || !sha.test(target)) {
+                  throw new Error('ugyldige verdier fra velgeren')
+                }
+                const {data: pr} = await github.rest.pulls.get({owner, repo, pull_number: number})
+                if (pr.state !== 'open' || pr.user.login !== 'dependabot[bot]' || pr.base.ref !== base ||
+                  pr.head.repo?.id !== pr.base.repo.id || pr.head.ref !== ref || pr.head.sha !== head) {
+                  core.notice('PR #' + number + ' er endret siden valget. Hopper over.')
+                  continue
+                }
+                const commits = await github.paginate(github.rest.pulls.listCommits, {owner, repo, pull_number: number, per_page: 100})
+                if (commits.find(c => c.sha === target)?.author?.login !== 'dependabot[bot]') {
+                  throw new Error('målet er ikke en commit fra Dependabot i PR-en')
+                }
+                // Utkast stopper både v2 og en manuell merge før rettelsen er
+                // lagt inn igjen. Velgeren tar analyserte utkast.
+                if (!pr.draft) {
+                  await github.graphql('mutation($id: ID!) { convertPullRequestToDraft(input: {pullRequestId: $id}) { clientMutationId } }', {id: pr.node_id})
+                }
+                // beforeOid gjør flyttingen atomisk: den feiler hvis branchen har endret seg.
+                await github.graphql(`mutation($repo: ID!, $name: GitRefname!, $before: GitObjectID!, $after: GitObjectID!) {
+                  updateRefs(input: {repositoryId: $repo, refUpdates: [{name: $name, beforeOid: $before, afterOid: $after, force: true}]}) { clientMutationId }
+                }`, {repo: repository.node_id, name: 'refs/heads/' + ref, before: head, after: target})
+                await github.rest.issues.createComment({owner, repo, issue_number: number, body: [
+                  '<!-- copilot-fix-reset ' + head + ' ' + target + ' -->',
+                  'PR-en fikk konflikt med `' + base + '`. Dependabot løser ikke konflikter i PR-er med commits fra andre, så workflowen satte branchen tilbake til Dependabots commit `' + target + '` og gjorde PR-en til utkast.',
+                  '',
+                  'Når Dependabot har løst konflikten, legger Copilot inn rettelsen fra `' + head + '` på nytt, og valideringen kjører igjen.'
+                ].join('\n')})
+                core.notice('PR #' + number + ' er satt tilbake fra ' + head + ' til ' + target + '.')
+              } catch (error) {
+                failed++
+                core.warning('PR #' + number + ': ' + error.message)
+              }
+            }
+            if (failed > 0) core.setFailed(failed + ' PR-er kunne ikke settes tilbake.')
 
   restore_ready:
     name: restore_ready

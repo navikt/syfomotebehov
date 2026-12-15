@@ -286,6 +286,7 @@ jobs:
       trigger: ${{ steps.select.outputs.trigger }}
       review_id: ${{ steps.select.outputs.review_id }}
       previous_fix: ${{ steps.select.outputs.previous_fix }}
+      resets: ${{ steps.select.outputs.resets }}
       source_sha: ${{ steps.select.outputs.source_sha }}
       tools_artifact: ${{ steps.select.outputs.tools_artifact }}
   # En ny kjøring av feilede jobber gjenbruker aktiveringen fra første forsøk.
@@ -341,6 +342,79 @@ jobs:
             gh pr ready "$NUMBER" --repo "$REPO" --undo
             echo "converted=true" >> "$GITHUB_OUTPUT"
           fi
+  # Dependabot løser ikke konflikter i en PR med commits fra andre, og overser
+  # @dependabot recreate fra github-actions[bot]. Velgeren finner analyserte
+  # PR-er med konflikt der rettelsen kan legges inn igjen. Denne jobben setter
+  # branchen tilbake til Dependabots commit, så Dependabot løser konflikten.
+  # Velgeren har bare lesetilgang til innhold, så skrivingen skjer her. gh-aw
+  # lar activation vente på jobber som ikke venter på agenten, og en jobb som
+  # hoppes over stopper activation. Jobben kjører derfor også når agenten skal
+  # kjøre, og bare steget avhenger av resets.
+  reset_conflicts:
+    needs: [pre_activation]
+    if: needs.pre_activation.outputs.resets != '' || needs.pre_activation.outputs.pr_number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Ingen outputs til agenten. Uten et tomt kart legger gh-aw til en.
+    outputs: {}
+    # GitHub krever contents: write for å flytte branchen og endre draft-status.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Sett PR-er med konflikt tilbake til Dependabots commit
+        if: needs.pre_activation.outputs.resets != ''
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESETS: ${{ needs.pre_activation.outputs.resets }}
+        with:
+          script: |
+            const {owner, repo} = context.repo
+            const base = context.payload.repository.default_branch
+            if (context.ref !== 'refs/heads/' + base) throw new Error('Tilbakestilling krever en kjøring fra default-branchen.')
+            const resets = JSON.parse(process.env.RESETS)
+            if (!Array.isArray(resets) || resets.length > 10) throw new Error('Ugyldig liste over PR-er å tilbakestille.')
+            const sha = /^[0-9a-f]{40}$/
+            const branch = /^dependabot\/[A-Za-z0-9._/@+-]+$/
+            const {data: repository} = await github.rest.repos.get({owner, repo})
+            let failed = 0
+            for (const {number, ref, head, target} of resets) {
+              try {
+                if (!Number.isInteger(number) || number < 1 || !branch.test(ref) || !sha.test(head) || !sha.test(target)) {
+                  throw new Error('ugyldige verdier fra velgeren')
+                }
+                const {data: pr} = await github.rest.pulls.get({owner, repo, pull_number: number})
+                if (pr.state !== 'open' || pr.user.login !== 'dependabot[bot]' || pr.base.ref !== base ||
+                  pr.head.repo?.id !== pr.base.repo.id || pr.head.ref !== ref || pr.head.sha !== head) {
+                  core.notice('PR #' + number + ' er endret siden valget. Hopper over.')
+                  continue
+                }
+                const commits = await github.paginate(github.rest.pulls.listCommits, {owner, repo, pull_number: number, per_page: 100})
+                if (commits.find(c => c.sha === target)?.author?.login !== 'dependabot[bot]') {
+                  throw new Error('målet er ikke en commit fra Dependabot i PR-en')
+                }
+                // Utkast stopper både v2 og en manuell merge før rettelsen er
+                // lagt inn igjen. Velgeren tar analyserte utkast.
+                if (!pr.draft) {
+                  await github.graphql('mutation($id: ID!) { convertPullRequestToDraft(input: {pullRequestId: $id}) { clientMutationId } }', {id: pr.node_id})
+                }
+                // beforeOid gjør flyttingen atomisk: den feiler hvis branchen har endret seg.
+                await github.graphql(`mutation($repo: ID!, $name: GitRefname!, $before: GitObjectID!, $after: GitObjectID!) {
+                  updateRefs(input: {repositoryId: $repo, refUpdates: [{name: $name, beforeOid: $before, afterOid: $after, force: true}]}) { clientMutationId }
+                }`, {repo: repository.node_id, name: 'refs/heads/' + ref, before: head, after: target})
+                await github.rest.issues.createComment({owner, repo, issue_number: number, body: [
+                  '<!-- copilot-fix-reset ' + head + ' ' + target + ' -->',
+                  'PR-en fikk konflikt med `' + base + '`. Dependabot løser ikke konflikter i PR-er med commits fra andre, så workflowen satte branchen tilbake til Dependabots commit `' + target + '` og gjorde PR-en til utkast.',
+                  '',
+                  'Når Dependabot har løst konflikten, legger Copilot inn rettelsen fra `' + head + '` på nytt, og valideringen kjører igjen.'
+                ].join('\n')})
+                core.notice('PR #' + number + ' er satt tilbake fra ' + head + ' til ' + target + '.')
+              } catch (error) {
+                failed++
+                core.warning('PR #' + number + ': ' + error.message)
+              }
+            }
+            if (failed > 0) core.setFailed(failed + ' PR-er kunne ikke settes tilbake.')
   # Gjør endringene fra begge transportene lesbare før safe_outputs får pushe.
   # Ved en manifestendring må de beskrive nøyaktig samme tre.
   package_guard:
