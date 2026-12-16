@@ -8,8 +8,10 @@ registries:
 updates:
   - package-ecosystem: github-actions
     directory: "/"
-    # gh-aw-låsfiler flyttes bare med gh aw compile.
+    # Oppdater genererte arbeidsflyter samlet med Dependenator.
     exclude-paths:
+      - ".github/workflows/dependency-validation.yaml"
+      - ".github/workflows/dependenator-automerge.yaml"
       - ".github/workflows/*.lock.yml"
     schedule:
       interval: daily
@@ -20,6 +22,7 @@ updates:
         patterns:
           - '*'
         exclude-patterns:
+          - "navikt/dependenator*"
           - "navikt/teamesyfo-github-actions-workflows*"
     ignore:
       # Oppdateres med `gh aw upgrade` og ny kompilering, ikke av Dependabot.
