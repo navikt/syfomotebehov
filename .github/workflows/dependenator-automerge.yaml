@@ -1,0 +1,27 @@
+name: Dependenator automerge
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: dependenator-automerge-preview
+  cancel-in-progress: true
+
+jobs:
+  automerge:
+    name: Vis kandidater
+    if: github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read # Bekreft hvilke hendelser som startet CI
+      checks: read # Les sjekker på siste commit
+      contents: read # Bekreft siste push på Dependabot-grenen
+      pull-requests: read # Les PR, commits og reviews
+      statuses: read # Kontroller commit-statuser i tillegg til sjekker
+    steps:
+      - uses: navikt/dependenator/actions/automerge@d1a0862f5b520bf7219c0fc820550963686d969c
+        with:
+          preview: "true"
