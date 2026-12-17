@@ -10,6 +10,6 @@
     "github-package-registry-mirror.gc.nav.no"
   ],
   "instructions": "- Kjør `SPRING_PROFILES_ACTIVE=unittest ./gradlew build`. Testcontainers krever\n  Docker. Feiler tester fordi Docker mangler, kjør\n  `./gradlew ktlintCheck compileKotlin compileTestKotlin` i stedet.\n- Bruk reserven bare hvis bygget feiler fordi Docker mangler. Brukte du\n  reserven, skriv i kommentaren at verifiseringen er delvis: testene som krever\n  Docker, er ikke kjørt.",
-  "ref": "0bd49b7ad4962f840b13cd263f54ae7c0f1e7bcd",
+  "ref": "156c3f680b6c5e2f8d611c7cc49c46ba5603d59b",
   "profile": "gradle-unittest"
 }
