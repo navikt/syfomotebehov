@@ -1,5 +1,5 @@
-# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"b6ea63e8fe8313a9fe67469ae9de69522bcba675139a7ea129f80aa47c23ed11","body_hash":"a5ea3bb9b18f3ac11b912f155c7394777db4cf9b148295626913015d7d694489","compiler_version":"v1.2.2","strict":true,"agent_id":"copilot","agent_model":"claude-opus-5.5","engine_versions":{"copilot":"1.0.103"}}
-# gh-aw-manifest: {"version":1,"secrets":["GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-java","sha":"77dd5b2ce225ea11469928ac317850245a74ae78","version":"v6.2.0"},{"repo":"actions/setup-node","sha":"8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","version":"v7.2.0"},{"repo":"actions/setup-node","sha":"949feb2413d6458794dcd2491c4babbbce0c15c1","version":"v7.1.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"53d0749e19424a918acd82b4d140264ce48f2f14","version":"v1.2.2"},{"repo":"navikt/dependenator/actions/automerge/selector","sha":"05d4a712018f2f73cb7df236721f39fa5fa34050","version":"05d4a712018f2f73cb7df236721f39fa5fa34050"},{"repo":"pnpm/action-setup","sha":"73e46992e05b19abd31f2f3c20e0e7370d762115","version":"v6.1.1"}],"plugins":["navikt/grillmester/plugin@ead689cb3e9fd22e0401e8b0cd53e7fdbfdbbd9d"],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11","digest":"sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11","digest":"sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11","digest":"sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.6","digest":"sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc","pinned_image":"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc"},{"image":"ghcr.io/github/github-mcp-server:v2.1.0","digest":"sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a","pinned_image":"ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","get_latest_release","get_release_by_tag","list_commits","list_releases","list_tags","pull_request_read"]},{"name":"safeoutputs","tools":["add_comment","noop","push_to_pull_request_branch"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
+# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"9abcee753a8b5ef2ba13bfaa6c86a9ae6e0621481acb261a0faa8580b459beda","body_hash":"a5ea3bb9b18f3ac11b912f155c7394777db4cf9b148295626913015d7d694489","compiler_version":"v1.2.2","strict":true,"agent_id":"copilot","agent_model":"claude-opus-5.5","engine_versions":{"copilot":"1.0.103"}}
+# gh-aw-manifest: {"version":1,"secrets":["GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-java","sha":"77dd5b2ce225ea11469928ac317850245a74ae78","version":"v6.2.0"},{"repo":"actions/setup-node","sha":"8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","version":"v7.2.0"},{"repo":"actions/setup-node","sha":"949feb2413d6458794dcd2491c4babbbce0c15c1","version":"v7.1.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"53d0749e19424a918acd82b4d140264ce48f2f14","version":"v1.2.2"},{"repo":"navikt/dependenator/actions/automerge/selector","sha":"67c44a0c8debc9163fbad45a56508cf8e71f46a4","version":"67c44a0c8debc9163fbad45a56508cf8e71f46a4"},{"repo":"pnpm/action-setup","sha":"73e46992e05b19abd31f2f3c20e0e7370d762115","version":"v6.1.1"}],"plugins":["navikt/grillmester/plugin@ead689cb3e9fd22e0401e8b0cd53e7fdbfdbbd9d"],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11","digest":"sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11","digest":"sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11","digest":"sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.6","digest":"sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc","pinned_image":"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc"},{"image":"ghcr.io/github/github-mcp-server:v2.1.0","digest":"sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a","pinned_image":"ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","get_latest_release","get_release_by_tag","list_commits","list_releases","list_tags","pull_request_read"]},{"name":"safeoutputs","tools":["add_comment","noop","push_to_pull_request_branch"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
 # This file was automatically generated by gh-aw (v1.2.2). DO NOT EDIT. To debug this workflow, load the skill at https://github.com/github/gh-aw/blob/main/debug.md
 #
 #    ___                   _   _
@@ -27,7 +27,7 @@
 #
 # Resolved workflow manifest:
 #   Imports:
-#     - navikt/dependenator/.github/workflows/shared/dependenator.md@05d4a712018f2f73cb7df236721f39fa5fa34050
+#     - navikt/dependenator/.github/workflows/shared/dependenator.md@67c44a0c8debc9163fbad45a56508cf8e71f46a4
 #
 # Secrets used:
 #   - GH_AW_DEFAULT_OTLP_ENDPOINT
@@ -45,7 +45,7 @@
 #   - actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
 #   - actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
 #   - github/gh-aw-actions/setup@53d0749e19424a918acd82b4d140264ce48f2f14 # v1.2.2
-#   - navikt/dependenator/actions/automerge/selector@05d4a712018f2f73cb7df236721f39fa5fa34050
+#   - navikt/dependenator/actions/automerge/selector@67c44a0c8debc9163fbad45a56508cf8e71f46a4
 #   - pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 #
 # Container images used:
@@ -75,7 +75,7 @@ on:
   # steps: # Steps injected into pre-activation job
   # - id: select
   # name: Velg Dependabot-PR
-  # uses: navikt/dependenator/actions/automerge/selector@05d4a712018f2f73cb7df236721f39fa5fa34050
+  # uses: navikt/dependenator/actions/automerge/selector@67c44a0c8debc9163fbad45a56508cf8e71f46a4
   # with:
   # allow-queue: "true"
   # instruction: ${{ github.event.inputs.instruction }}
@@ -337,7 +337,7 @@ jobs:
         with:
           github-token: no-authentication
           script: |
-            const promptEnvironment = new Set(["GH_AW_ACTIONS_DIR","GH_AW_EXPR_76DF9333","GH_AW_EXPR_77C1A4D2","GH_AW_EXPR_7C248226","GH_AW_EXPR_80FB632A","GH_AW_EXPR_C19C384F","GH_AW_GITHUB_ACTOR","GH_AW_GITHUB_EVENT_INPUTS_INSTRUCTION","GH_AW_GITHUB_REPOSITORY","GH_AW_GITHUB_RUN_ID","GH_AW_GITHUB_WORKSPACE","GH_AW_INCLUDE_PR_CONTEXT","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_SHA","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER","GH_AW_NEEDS_VALIDATED_OUTPUTS_CI_START","GH_AW_PROMPT","GH_AW_PROMPT_CONFIG","GH_AW_PROMPT_CONTENT_0000","GH_AW_PROMPT_CONTENT_0001","GH_AW_PROMPT_CONTENT_0002","GH_AW_PROMPT_CONTENT_0003","GH_AW_PROMPT_CONTENT_0004","GH_AW_PROMPT_CONTENT_0005","GH_AW_SAFE_OUTPUTS","GITHUB_ACTION","GITHUB_ACTOR","GITHUB_API_URL","GITHUB_EVENT_NAME","GITHUB_EVENT_PATH","GITHUB_GRAPHQL_URL","GITHUB_JOB","GITHUB_OUTPUT","GITHUB_REF","GITHUB_REPOSITORY","GITHUB_RUN_ATTEMPT","GITHUB_RUN_ID","GITHUB_RUN_NUMBER","GITHUB_SERVER_URL","GITHUB_SHA","GITHUB_STEP_SUMMARY","GITHUB_WORKFLOW","GITHUB_WORKSPACE","PATH","RUNNER_ARCH","RUNNER_OS","RUNNER_TEMP"]);
+            const promptEnvironment = new Set(["GH_AW_ACTIONS_DIR","GH_AW_EXPR_76DF9333","GH_AW_EXPR_77C1A4D2","GH_AW_EXPR_7C248226","GH_AW_EXPR_80FB632A","GH_AW_EXPR_C19C384F","GH_AW_GITHUB_ACTOR","GH_AW_GITHUB_EVENT_INPUTS_INSTRUCTION","GH_AW_GITHUB_REPOSITORY","GH_AW_GITHUB_RUN_ID","GH_AW_GITHUB_WORKSPACE","GH_AW_INCLUDE_PR_CONTEXT","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_SHA","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID","GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER","GH_AW_NEEDS_VALIDATED_OUTPUTS_CI_START","GH_AW_PROMPT","GH_AW_PROMPT_CONFIG","GH_AW_PROMPT_CONTENT_0000","GH_AW_PROMPT_CONTENT_0001","GH_AW_PROMPT_CONTENT_0002","GH_AW_PROMPT_CONTENT_0003","GH_AW_PROMPT_CONTENT_0004","GH_AW_PROMPT_CONTENT_0005","GH_AW_PROMPT_CONTENT_0006","GH_AW_SAFE_OUTPUTS","GITHUB_ACTION","GITHUB_ACTOR","GITHUB_API_URL","GITHUB_EVENT_NAME","GITHUB_EVENT_PATH","GITHUB_GRAPHQL_URL","GITHUB_JOB","GITHUB_OUTPUT","GITHUB_REF","GITHUB_REPOSITORY","GITHUB_RUN_ATTEMPT","GITHUB_RUN_ID","GITHUB_RUN_NUMBER","GITHUB_SERVER_URL","GITHUB_SHA","GITHUB_STEP_SUMMARY","GITHUB_WORKFLOW","GITHUB_WORKSPACE","PATH","RUNNER_ARCH","RUNNER_OS","RUNNER_TEMP"]);
             for (const name of Object.keys(process.env)) {
               if (!promptEnvironment.has(name)) delete process.env[name];
             }
@@ -368,7 +368,7 @@ jobs:
           GH_AW_OTLP_LOGS_ENABLED: ""
           GH_AW_OTLP_LOGS_MAX_BYTES: ""
           GH_AW_PROMPT: ${{ runner.temp }}/gh-aw/aw-prompts/prompt.txt
-          GH_AW_PROMPT_CONFIG: "{\"items\":[{\"content_env\":\"GH_AW_PROMPT_CONTENT_0000\"},{\"file\":\"xpia.md\"},{\"file\":\"temp_folder_prompt.md\"},{\"file\":\"markdown.md\"},{\"file\":\"safe_outputs_mcp_transport_prompt.md\"},{\"file\":\"safe_outputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0001\"},{\"file\":\"safe_outputs_push_to_pr_branch.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0002\"},{\"file\":\"mcp_cli_tools_with_safeoutputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0003\"},{\"file\":\"github_mcp_tools_with_safeoutputs_prompt.md\"},{\"file\":\"pr_context_prompt.md\",\"condition_env\":\"GH_AW_INCLUDE_PR_CONTEXT\"},{\"file\":\"pr_context_push_to_pr_branch_guidance.md\",\"condition_env\":\"GH_AW_INCLUDE_PR_CONTEXT\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0004\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0005\"},{\"author_file\":\".github/workflows/dependenator.md\"}],\"system_item_count\":15,\"author_expressions\":{\"github.event.inputs.instruction\":\"GH_AW_GITHUB_EVENT_INPUTS_INSTRUCTION\",\"github.event.inputs.pr-number\":\"GH_AW_EXPR_80FB632A\",\"github.repository\":\"GH_AW_GITHUB_REPOSITORY\",\"needs.pre_activation.outputs.head_ref\":\"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF\",\"needs.pre_activation.outputs.head_sha\":\"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_SHA\",\"needs.pre_activation.outputs.review_id\":\"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID\",\"needs.pre_activation.outputs.trigger\":\"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER\",\"needs.validated.outputs.ci_start\":\"GH_AW_NEEDS_VALIDATED_OUTPUTS_CI_START\"}}"
+          GH_AW_PROMPT_CONFIG: "{\"items\":[{\"content_env\":\"GH_AW_PROMPT_CONTENT_0000\"},{\"file\":\"xpia.md\"},{\"file\":\"temp_folder_prompt.md\"},{\"file\":\"markdown.md\"},{\"file\":\"safe_outputs_mcp_transport_prompt.md\"},{\"file\":\"safe_outputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0001\"},{\"file\":\"safe_outputs_push_to_pr_branch.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0002\"},{\"file\":\"mcp_cli_tools_with_safeoutputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0003\"},{\"file\":\"github_mcp_tools_with_safeoutputs_prompt.md\"},{\"file\":\"pr_context_prompt.md\",\"condition_env\":\"GH_AW_INCLUDE_PR_CONTEXT\"},{\"file\":\"pr_context_push_to_pr_branch_guidance.md\",\"condition_env\":\"GH_AW_INCLUDE_PR_CONTEXT\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0004\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0005\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0006\"},{\"author_file\":\".github/workflows/dependenator.md\"}],\"system_item_count\":15,\"author_expressions\":{\"github.event.inputs.instruction\":\"GH_AW_GITHUB_EVENT_INPUTS_INSTRUCTION\",\"github.event.inputs.pr-number\":\"GH_AW_EXPR_80FB632A\",\"github.repository\":\"GH_AW_GITHUB_REPOSITORY\",\"needs.pre_activation.outputs.head_ref\":\"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_REF\",\"needs.pre_activation.outputs.head_sha\":\"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_HEAD_SHA\",\"needs.pre_activation.outputs.review_id\":\"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_REVIEW_ID\",\"needs.pre_activation.outputs.trigger\":\"GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TRIGGER\",\"needs.validated.outputs.ci_start\":\"GH_AW_NEEDS_VALIDATED_OUTPUTS_CI_START\"}}"
           GH_AW_PROMPT_CONTENT_0000: |
             <system>
           GH_AW_PROMPT_CONTENT_0001: |
@@ -448,13 +448,25 @@ jobs:
               og `.nais/`. En push som endrer andre filer, blir avvist, også `.github/`,
               mapper i roten som starter med punktum, Gradle-wrapperen,
               `settings.gradle.kts`, `gradle.properties`, lockfiler, `.npmrc`,
-              `.pnpmfile.cjs`, `pnpm-workspace.yaml`, `node_modules`, Dockerfiler,
+              `.pnpmfile.cjs`, `node_modules`, Dockerfiler,
               skallskript og andre `package.json`. Trengs en slik endring, beskriv den i
               kommentaren i stedet.
             - Endre konfigurasjon bare når oppdateringen krever det, for eksempel en
               migrering som release notes eller migreringsguiden beskriver. Ikke slå av,
               hopp over eller svekk lintregler, tester, typesjekk eller andre kontroller
               for å få bygget grønt.
+            - Ved pnpm, sammenlign versjonen i rotens `package.json` med `overrides`
+              i `pnpm-workspace.yaml` og rotens faktiske versjon i `pnpm-lock.yaml`.
+              Hvis en overstyring holder igjen én direkte pakke som Dependabot alene
+              oppgraderer i `dependencies` eller `devDependencies`, kan du endre kun
+              versjonen i den eksisterende overstyringen fra nøyaktig den gamle til
+              nøyaktig den nye versjonen (begge på formen x.y.z). Gjør det bare når
+              oppgraderingen også er trygg for transitive brukere av pakken. Lag én
+              commit med kun denne linjen i rotens `pnpm-workspace.yaml`. Behold
+              overstyringen og alle andre innstillinger. Ikke endre låsfilen selv.
+              La kommenterte overstyringer stå. Sjekk om versjonen er låst på grunn av en
+              tidligere feil. Ved grupper, intervaller, sammensatte regler eller tvil, be om manuell
+              oppfølging. Tester på den gamle versjonen bekrefter ikke oppgraderingen.
             - I `package.json` kan du bare fjerne en avhengighet, eller gi en avhengighet
               som finnes fra før en ny versjon, i `dependencies`, `devDependencies` og
               `peerDependencies`. Versjonen skal være en semver-range fra registryet, for
@@ -607,7 +619,8 @@ jobs:
 
             Sikt mot 120 ord uten gjentakelser. Prioriter risiko og vesentlige funn.
             Start med **avhengighet og gammel → ny versjon** og konsekvensen for appen.
-            Nevn alle oppdateringer i grupper kort.
+            Nevn alle oppdateringer i grupper kort. Workflowen fyller selv ut feltet
+            «Endret av Dependenator» fra Git. Ikke skriv dette feltet i kommentaren.
 
             - **I koden** viser hvordan oppdateringen påvirker repoet. Knytt relevante
               endringer til fil og linje eller et konkret søk. Lenk til kildene du leste.
@@ -688,6 +701,10 @@ jobs:
               kjører nå, så de sier ikke hva workflowen tillater. Last `security-review`,
               `aksel` eller `nav-platform` når avhengigheten eller endringen hører til
               området deres.
+            - Ved en pnpm-overstyring må diffen mot Dependabots commit bare flytte én
+              eksisterende pin i `pnpm-workspace.yaml` mellom de samme to eksakte versjonene
+              som Dependabot oppdaterte i rotens `package.json`. Sjekk transitive brukere.
+              Selve installasjonen av ny versjon bekreftes i separat validering.
             - Les release notes og changelog for alle versjoner mellom den gamle og den
               nye. Sjekk at rettelsen dekker hvert brudd som rammer koden. Søk i hele
               repoet etter bruk av avhengigheten som rettelsen har oversett.
@@ -703,6 +720,7 @@ jobs:
             ### Svaret
 
             Begynn svaret med nøyaktig én verdikt: `APPROVED`, `CONCERNS`,
+          GH_AW_PROMPT_CONTENT_0006: |
             `CHANGES_REQUIRED` eller `MISSING_EVIDENCE`. List deretter funnene per linse,
             med fil og linje, og merk hvert funn `material` eller `minor`. Avslutt med hva
             du leste, og hva bevisene ikke viser. Svaret kan være på opptil 2500 tegn.
@@ -1318,7 +1336,7 @@ jobs:
         env:
           GH_AW_FILE_ROOT: "${{ runner.temp }}/gh-aw"
           GH_AW_FILE_CONFIG: "{\"files\":[{\"path\":\"safeoutputs/config.json\",\"content_env\":\"GH_AW_SAFE_OUTPUTS_CONFIG\"}]}"
-          GH_AW_SAFE_OUTPUTS_CONFIG: "{\"add_comment\":{\"max\":1,\"target\":\"${{ github.event.inputs.pr-number }}\"},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"push_to_pull_request_branch\":{\"allowed_files\":[\"*.ts\",\"**/*.ts\",\"*.tsx\",\"**/*.tsx\",\"*.mts\",\"**/*.mts\",\"*.cts\",\"**/*.cts\",\"*.js\",\"**/*.js\",\"*.jsx\",\"**/*.jsx\",\"*.mjs\",\"**/*.mjs\",\"*.cjs\",\"**/*.cjs\",\"*.css\",\"**/*.css\",\"*.scss\",\"**/*.scss\",\"*.astro\",\"**/*.astro\",\"*.graphql\",\"**/*.graphql\",\"*.json\",\"**/*.json\",\"*.snap\",\"**/*.snap\",\"*.kt\",\"**/*.kt\",\"*.java\",\"**/*.java\",\"build.gradle.kts\",\"**/build.gradle.kts\",\"**/libs.versions.toml\",\"package.json\",\"nais/**\",\"**/nais/**\",\".nais/**\"],\"fallback_as_pull_request\":false,\"if_no_changes\":\"ignore\",\"max\":1,\"max_patch_size\":4096,\"protect_top_level_dot_folders\":true,\"protected_dot_folder_excludes\":[\".nais/\"],\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_path_exclude\":[\"package.json\"],\"protected_files_policy\":\"blocked\",\"target\":\"${{ github.event.inputs.pr-number }}\"}}"
+          GH_AW_SAFE_OUTPUTS_CONFIG: "{\"add_comment\":{\"max\":1,\"target\":\"${{ github.event.inputs.pr-number }}\"},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"push_to_pull_request_branch\":{\"allowed_files\":[\"*.ts\",\"**/*.ts\",\"*.tsx\",\"**/*.tsx\",\"*.mts\",\"**/*.mts\",\"*.cts\",\"**/*.cts\",\"*.js\",\"**/*.js\",\"*.jsx\",\"**/*.jsx\",\"*.mjs\",\"**/*.mjs\",\"*.cjs\",\"**/*.cjs\",\"*.css\",\"**/*.css\",\"*.scss\",\"**/*.scss\",\"*.astro\",\"**/*.astro\",\"*.graphql\",\"**/*.graphql\",\"*.json\",\"**/*.json\",\"*.snap\",\"**/*.snap\",\"*.kt\",\"**/*.kt\",\"*.java\",\"**/*.java\",\"build.gradle.kts\",\"**/build.gradle.kts\",\"**/libs.versions.toml\",\"package.json\",\"pnpm-workspace.yaml\",\"nais/**\",\"**/nais/**\",\".nais/**\"],\"fallback_as_pull_request\":false,\"if_no_changes\":\"ignore\",\"max\":1,\"max_patch_size\":4096,\"protect_top_level_dot_folders\":true,\"protected_dot_folder_excludes\":[\".nais/\"],\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_path_exclude\":[\"package.json\",\"pnpm-workspace.yaml\"],\"protected_files_policy\":\"blocked\",\"target\":\"${{ github.event.inputs.pr-number }}\"}}"
         with:
           script: |
             const path = require('path');
@@ -1999,6 +2017,7 @@ jobs:
       - lockfile_push
       - package_guard
       - safe_outputs
+      - validated
     if: "${{ needs.detection.result == 'success' && needs.detection.outputs.detection_success == 'true' && (!cancelled() && needs.safe_outputs.outputs.push_commit_sha != '') }}"
     runs-on: ubuntu-latest
     # Permissions for the ci_instruction job (workflow permissions default to none).
@@ -2025,6 +2044,7 @@ jobs:
           NUMBER: ${{ github.event.inputs.pr-number }}
           PUSHED_SHA: ${{ needs.safe_outputs.outputs.push_commit_sha }}
           TREE: ${{ needs.package_guard.outputs.tree }}
+          VALIDATED_SHA: ${{ needs.validated.outputs.head_sha }}
         with:
           script: |
             if (process.env.CI_START === 'automatic') return
@@ -2076,7 +2096,7 @@ jobs:
             const previous = lines[0]?.startsWith(prefix) && lines.includes(end)
             const missing = !comment || lines[0] === fallback || (previous && lines[1] === fallback)
             const analysis = (previous ? lines.slice(lines.indexOf(end) + 1) : lines).filter(l =>
-              l !== title && !/^<!-- \/?(?:dependency-validation|dependenator-(?:head|ci|uten-analyse))/.test(l.trimStart())).join('\n').trim()
+              l !== title && !/\*\*Endret av Dependenator:?\*\*/i.test(l) && !/^<!-- \/?(?:dependency-validation|dependenator-(?:head|ci|uten-analyse))/.test(l.trimStart())).join('\n').trim()
             let message
             if (!confirmed) {
               message = '**Ikke start CI.** Lockfila er ikke bekreftet på `' + HEAD_SHA + '`. Kjør de feilede jobbene på nytt eller kontroller lockfila manuelt.'
@@ -2088,7 +2108,12 @@ jobs:
                 : 'Les diffen og push en tom commit med `git commit --allow-empty -m "Kjør CI"`. Unngå manuell **Build and deploy**. Den kan deploye til dev.'
               message = '**Start CI manuelt.** ' + start + ' Et menneske må godkjenne PR-en.\n\nEndringer pushet i `' + PUSHED_SHA + '`.' + note
             }
-            const body = marker + '\n' + (missing ? fallback + '\n' : '') + title + '\n\n' + message + '\n' + end + '\n\n' +
+            const initial = process.env.VALIDATED_SHA
+            const change = confirmed && /^[a-f0-9]{40}$/.test(initial) && initial !== HEAD_SHA
+              ? '[Se rettelsen](https://github.com/' + owner + '/' + repo + '/compare/' + initial + '...' + HEAD_SHA + ')'
+              : 'Endringene kunne ikke bekreftes. Kontroller commitene i PR-en.'
+            const body = marker + '\n' + (missing ? fallback + '\n' : '') + title + '\n\n' + message +
+              '\n\n**Endret av Dependenator** · ' + change + '\n' + end + '\n\n' +
               (missing ? 'Vurderingen mangler. Kontroller endringene manuelt. ' + link : analysis)
             if ((await current())?.head.sha !== HEAD_SHA) return
             if (!comment) await github.rest.issues.createComment({...issue, body})
@@ -2900,6 +2925,7 @@ jobs:
               }
               return
             }
+            const unchanged = '**Endret av Dependenator** · Ingen endringer i denne vurderingen.'
             let body
             if (PUSHED_SHA) {
               // Bare ci_instruction har tilgang til endelig SHA etter en eventuell lockfilpush.
@@ -2909,8 +2935,8 @@ jobs:
               body = comment.body.trimEnd()
             } else if (comment && !comment.body.startsWith(fallback + '\n')) {
               const analysis = comment.body.split('\n').filter(l =>
-                l !== title && !/^<!-- \/?(?:dependency-validation|dependenator-(?:head|ci|uten-analyse))/.test(l.trimStart())).join('\n').trim()
-              body = title + '\n\n' + analysis
+                l !== title && !/\*\*Endret av Dependenator:?\*\*/i.test(l) && !/^<!-- \/?(?:dependency-validation|dependenator-(?:head|ci|uten-analyse))/.test(l.trimStart())).join('\n').trim()
+              body = title + '\n\n' + unchanged + '\n\n' + analysis
             } else if (scheduled && !retry && process.env.ACTIVATION_RESULT === 'failure' &&
                        AGENT_RESULT === 'skipped' && NIGHT_RESULT === 'skipped') {
               // Bare et hint. Velgeren kontrollerer feilen mot GitHub før
@@ -2925,6 +2951,7 @@ jobs:
               body = fallback + '\n' + title + '\n\n**Manuell oppfølging.** ' + reason + ' ' + link +
                 '\n\nStart en ny vurdering med `/dependenator`.'
             }
+            if (body.startsWith(fallback + '\n')) body += '\n\n' + unchanged
             if (!body.endsWith('\n' + headMarker)) body += '\n\n' + headMarker
             if ((await current())?.head.sha !== head) return
             if (!comment && prior) await github.rest.issues.updateComment({owner, repo, comment_id: prior.id, body})
@@ -3147,13 +3174,17 @@ jobs:
               }
               // Vis én konklusjon. Rapporten bekrefter fortsatt den opprinnelige vurderingslinjen.
               const verdicts = ['**Vurdering:** Klar for review etter grønn validering.', '**Vurdering:** Trenger manuell oppfølging.']
-              return lines.filter(line => !/^<!-- \/?(?:dependency-validation|dependenator-(?:head|uten-analyse))/.test(line.trimStart()))
+              return lines.filter(line => !/\*\*Endret av Dependenator:?\*\*/i.test(line) && !/^<!-- \/?(?:dependency-validation|dependenator-(?:head|uten-analyse))/.test(line.trimStart()))
                 .map((line, i, all) => verdicts.includes(line) && (all[i - 1] !== '<!--' || all[i + 1] !== '-->')
                   ? '<!--\n' + line + '\n-->' : line).join('\n').trim()
             }
             const proof = GUARDS_OK === 'true' && (!PUSH_FAILURES || PUSH_FAILURES === '0') &&
               (PUSH_REQUESTED !== 'true' || Boolean(PUSHED)) &&
               (TREE ? Boolean(PUSHED && FINAL && LOCK_RESULT === 'success') : LOCK_RESULT === 'skipped')
+            const change = '\n\n**Endret av Dependenator** · ' + (head === INITIAL
+              ? 'Ingen endringer i denne vurderingen.'
+              : proof ? '[Se rettelsen](https://github.com/' + owner + '/' + repo + '/compare/' + INITIAL + '...' + head + ')'
+                      : 'Endringene kunne ikke bekreftes. Kontroller commitene i PR-en.')
             if (!proof || analyses.length !== 1) {
               const marker = stopped + head + ' -->'
               const prior = own.find(c => c.body.startsWith(stopped))
@@ -3161,7 +3192,7 @@ jobs:
                 ? 'Kontrollen av endringene eller lockfila feilet. Dependenator stoppet pushen.'
                 : proof ? 'Kjøringen publiserte ingen entydig analyse.' : 'En kontroll, push eller klargjøring av lockfila ble ikke bekreftet.'
               const text = title + '\n\n⚠️ **Trenger manuell oppfølging** · ' + reason + ' Start en ny vurdering med `/dependenator`. [Se kjøringen](' +
-                process.env.GITHUB_SERVER_URL + '/' + owner + '/' + repo + '/actions/runs/' + run + ').'
+                process.env.GITHUB_SERVER_URL + '/' + owner + '/' + repo + '/actions/runs/' + run + ').' + change
               // Som finalize i de manuelle modusene: velgeren tar ikke samme
               // head igjen før noen ber om det med /dependenator.
               const analysedHead = '<!-- dependenator-head ' + INITIAL + ' -->'
@@ -3185,8 +3216,8 @@ jobs:
             const originalHead = '<!-- dependenator-head ' + INITIAL + ' -->'
             const request = process.env.GITHUB_SERVER_URL + '/' + owner + '/' + repo + '/actions/runs/' + run
             const pending = title + '\n\n⏳ **Avventer validering** · `' + head.slice(0, 12) +
-              '` · [Se bestillingen](' + request + ')\n\nResultatene kommer her når kontrollene er ferdige.'
-            const failed = title + '\n\n⚠️ **Valideringen kunne ikke bestilles** · Kjør de feilede jobbene i [bestillingen](' + request + ') på nytt.'
+              '` · [Se bestillingen](' + request + ')\n\nResultatene kommer her når kontrollene er ferdige.' + change
+            const failed = title + '\n\n⚠️ **Valideringen kunne ikke bestilles** · Kjør de feilede jobbene i [bestillingen](' + request + ') på nytt.' + change
             let body = comment.body
             if (process.env.GITHUB_RUN_ATTEMPT === '1' || !lines.includes(marker)) {
               // Bare denne jobben skriver bindingen mellom vurderingen og endelig head.
@@ -3237,7 +3268,7 @@ jobs:
       artifact_id: "${{ steps.upload.outputs.artifact-id }}"
       lock_blob: "${{ steps.prepare.outputs.lock_blob }}"
       lockfile: "${{ steps.check.outputs.lockfile }}"
-      reason: "${{ steps.apply.outputs.reason || steps.pin.outputs.reason || steps.paths.outputs.reason || steps.check.outputs.reason || steps.inputs.outputs.reason || steps.toolchain.outputs.reason || steps.prepare.outputs.reason }}"
+      reason: "${{ steps.apply.outputs.reason || steps.pin.outputs.reason || steps.paths.outputs.reason || steps.signature.outputs.reason || steps.check.outputs.reason || steps.inputs.outputs.reason || steps.toolchain.outputs.reason || steps.prepare.outputs.reason }}"
       tree: "${{ steps.apply.outputs.tree }}"
     steps:
       - name: Configure GH_HOST for enterprise compatibility
@@ -3283,11 +3314,16 @@ jobs:
           [[ "$base" =~ ^[0-9a-f]{40}$ ]] || stop "ugyldig commit-ID"
           git cat-file -e "$base^{commit}" || stop "validert commit er utilgjengelig"
           tips=()
+          single=true
           if [ ${#bundles[@]} -eq 1 ]; then
             heads=$(git bundle unbundle "${bundles[0]}") || stop "bundelen kunne ikke leses"
             tip=$(awk -v ref="refs/heads/$HEAD_REF" '$2 == ref {print $1}' <<< "$heads")
             [[ "$tip" =~ ^[0-9a-f]{40}$ ]] || stop "bundelen mangler forventet branch"
             git merge-base --is-ancestor "$base" "$tip" || stop "bundelen bygger ikke på validert commit"
+            if [ "$(git rev-list --parents -n 1 "$tip")" != "$tip $base" ]; then
+              single=false
+              [ -z "$(git rev-list --full-history "$base..$tip" -- pnpm-workspace.yaml)" ] || stop "overstyringen må være én isolert commit"
+            fi
             tips+=("$tip")
           fi
           if [ ${#patches[@]} -eq 1 ] && [ -s "${patches[0]}" ] && ! grep -q 'Failed to generate patch' "${patches[0]}"; then
@@ -3297,9 +3333,14 @@ jobs:
             git mailsplit -o"$maildir" -- "${patches[0]}" >/dev/null || stop "patchen er ikke en e-postserie"
             export GIT_INDEX_FILE="$maildir/index"
             git read-tree "$base"
-            for mail in "$maildir"/[0-9]*; do
+            mails=("$maildir"/[0-9]*)
+            if [ ${#mails[@]} -ne 1 ]; then single=false; fi
+            for mail in "${mails[@]}"; do
               git mailinfo "$maildir/message" "$maildir/diff" < "$mail" >/dev/null || stop "patchen kunne ikke leses"
               git apply --cached --binary --whitespace=nowarn "$maildir/diff" || stop "patchen kunne ikke brukes på validert commit"
+              if [ "$single" = false ]; then
+                git diff --cached --quiet "$base" -- pnpm-workspace.yaml || stop "overstyringen må være én isolert commit"
+              fi
             done
             tips+=("$(git write-tree)")
           fi
@@ -3317,7 +3358,12 @@ jobs:
             awk '$1 == "-" {exit 1}' || stop "binærfil er ikke tillatt"
           git diff --no-renames --name-only -z "$base" "$tree" > "$RUNNER_TEMP/dependenator-agent-paths"
           [ -s "$RUNNER_TEMP/dependenator-agent-paths" ] || stop "ingen filer å kontrollere"
-          if git diff --quiet "$base" "$tree" -- package.json; then exit 0; fi
+          if ! git diff --quiet "$base" "$tree" -- pnpm-workspace.yaml; then
+            [ "$single" = true ] || stop "overstyringen må være én isolert commit"
+            echo "override=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$base" "$tree" -- package.json; then
+            exit 0
+          fi
           mode=$(git ls-tree "$base" -- package.json | cut -d' ' -f1)
           [[ "$mode" =~ ^100(644|755)$ ]] && [ "$(git ls-tree "$tree" -- package.json | cut -d' ' -f1)" = "$mode" ] \
             || stop "package.json må være en eksisterende vanlig fil med uendret modus"
@@ -3352,9 +3398,28 @@ jobs:
           set -euo pipefail
           paths="$RUNNER_TEMP/dependenator-agent-paths"
           [ -s "$paths" ] || exit 1
-          node "$RUNNER_TEMP/dependenator-tools/manifests.js" --paths "$paths"
+          args=(--paths "$paths")
+          if [ "${OVERRIDE:-}" = true ]; then args+=(--override); fi
+          node "$RUNNER_TEMP/dependenator-tools/manifests.js" "${args[@]}"
         env:
           ALLOW_NAIS: disabled
+          OVERRIDE: ${{ steps.apply.outputs.override }}
+      - name: Bekreft Dependabots signerte commit før justering av pnpm-overstyringen
+        id: signature
+        if: steps.apply.outputs.override == 'true'
+        run: |
+          set -euo pipefail
+          if ! gh api "repos/$GH_REPO/commits/$VALIDATED_SHA" | jq -e --arg sha "$VALIDATED_SHA" '
+            .sha == $sha and .author.id == 49699333 and .author.login == "dependabot[bot]" and
+            .committer.login == "web-flow" and .commit.verification.verified == true and (.parents | length) == 1
+          ' >/dev/null; then
+            echo "reason=kunne ikke bekrefte én signert Dependabot-oppdatering" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          VALIDATED_SHA: ${{ needs.pre_activation.outputs.head_sha }}
       - name: Kontroller manifestene mot en betrodd baseline
         id: check
         if: steps.apply.outputs.tree != ''
@@ -3366,6 +3431,14 @@ jobs:
             echo "reason=fant ingen entydig felles stamfar med default-branchen" >> "$GITHUB_OUTPUT"
             exit 1
           fi
+          if [ "${OVERRIDE:-}" = true ]; then
+            if ! git diff --quiet "$base" HEAD -- package.json pnpm-workspace.yaml pnpm-lock.yaml ||
+               ! node "$RUNNER_TEMP/dependenator-tools/pnpm-override.js" "$base" "$VALIDATED_SHA" "$TREE"; then
+              echo "reason=kan ikke bekrefte én samsvarende pnpm-overstyring på gjeldende grunnlag" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            git cat-file blob "$TREE:pnpm-workspace.yaml" > "$RUNNER_TEMP/dependenator-next-workspace.yaml"
+          fi
           clean="$RUNNER_TEMP/dependenator-baseline"
           git worktree add --quiet --detach "$clean" "$base" || {
             echo "reason=kunne ikke klargjøre arbeidstreet fra felles stamfar" >> "$GITHUB_OUTPUT"; exit 1
@@ -3374,8 +3447,12 @@ jobs:
           # Ingen konfigurasjon fra PR-en er sjekket ut. Kontroller både
           # Dependabots endring og agentens endring før pakkebehandleren får token.
           node "$check" "$clean/package.json" "$RUNNER_TEMP/dependenator-base.json" "$clean"
-          node "$check" "$RUNNER_TEMP/dependenator-base.json" "$RUNNER_TEMP/dependenator-next.json" "$clean"
+          if [ "${OVERRIDE:-}" != true ]; then
+            node "$check" "$RUNNER_TEMP/dependenator-base.json" "$RUNNER_TEMP/dependenator-next.json" "$clean"
+          fi
         env:
+          OVERRIDE: ${{ steps.apply.outputs.override }}
+          TREE: ${{ steps.apply.outputs.tree }}
           VALIDATED_SHA: ${{ needs.pre_activation.outputs.head_sha }}
         working-directory: pr
       - name: Kontroller hvilke pakkefiler som har endret seg
@@ -3461,16 +3538,28 @@ jobs:
             git -c core.hooksPath=/dev/null -c user.name=Workflow -c user.email=workflow@localhost \
               commit --quiet --no-gpg-sign -m "Gjenskapt avhengighetsoppdatering"
           fi
-          cp "$RUNNER_TEMP/dependenator-next.json" package.json
-          if ! bash "$prepare" "$TOOL" "$LOCKFILE"; then
+          files=(package.json)
+          if [ "${OVERRIDE:-}" = true ]; then
+            files=(pnpm-workspace.yaml)
+            cp "$RUNNER_TEMP/dependenator-next-workspace.yaml" pnpm-workspace.yaml
+          else
+            cp "$RUNNER_TEMP/dependenator-next.json" package.json
+          fi
+          if ! bash "$prepare" "$TOOL" "$LOCKFILE" "${files[@]}"; then
             echo "reason=pakkebehandleren kunne ikke lage lockfila for den godkjente manifestendringen" >> "$GITHUB_OUTPUT"
             exit 1
           fi
           blob=$(git hash-object --no-filters -- "$LOCKFILE")
-          if [ "$blob" != "$VALIDATED_BLOB" ]; then echo "lock_blob=$blob" >> "$GITHUB_OUTPUT"; fi
+          if [ "$blob" != "$VALIDATED_BLOB" ]; then
+            echo "lock_blob=$blob" >> "$GITHUB_OUTPUT"
+          elif [ "${OVERRIDE:-}" = true ]; then
+            echo "reason=overstyringen ga ingen endring i pnpm-lock.yaml" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
         env:
           LOCKFILE: ${{ steps.check.outputs.lockfile }}
           NPM_AUTH_TOKEN: ${{ github.token }}
+          OVERRIDE: ${{ steps.apply.outputs.override }}
           TOOL: ${{ steps.check.outputs.tool }}
           VALIDATED_BLOB: ${{ steps.inputs.outputs.validated_blob }}
           VALIDATED_SHA: ${{ needs.pre_activation.outputs.head_sha }}
@@ -3542,7 +3631,7 @@ jobs:
             await main();
       - name: Velg Dependabot-PR
         id: select
-        uses: navikt/dependenator/actions/automerge/selector@05d4a712018f2f73cb7df236721f39fa5fa34050
+        uses: navikt/dependenator/actions/automerge/selector@67c44a0c8debc9163fbad45a56508cf8e71f46a4
         with:
           allow-queue: "true"
           instruction: ${{ github.event.inputs.instruction }}
@@ -3829,7 +3918,7 @@ jobs:
           GH_AW_ALLOWED_DOMAINS: "*.githubusercontent.com,*.gradle-enterprise.cloud,adoptium.net,aksel.nav.no,api.adoptium.net,api.foojay.io,archive.apache.org,archive.ubuntu.com,azure.archive.ubuntu.com,biomejs.dev,cdn.azul.com,central.sonatype.com,codeload.github.com,crl.geotrust.com,crl.globalsign.com,crl.identrust.com,crl.sectigo.com,crl.thawte.com,crl.usertrust.com,crl.verisign.com,crl3.digicert.com,crl4.digicert.com,crls.ssl.com,devblogs.microsoft.com,develocity.apache.org,dl.google.com,dlcdn.apache.org,doc.nais.io,docs.github.com,docs.gradle.org,docs.spring.io,download.eclipse.org,download.java.net,download.oracle.com,downloads.gradle-dn.com,ge.spockframework.org,github-cloud.githubusercontent.com,github-cloud.s3.amazonaws.com,github-package-registry-mirror.gc.nav.no,github.blog,github.com,github.githubassets.com,gradle.org,java.testcontainers.org,jcenter.bintray.com,jdk.java.net,json-schema.org,json.schemastore.org,junit.org,keyserver.ubuntu.com,kotest.io,kotlinlang.org,ktor.io,lfs.github.com,maven-central.storage-download.googleapis.com,maven.apache.org,maven.google.com,maven.oracle.com,maven.pkg.github.com,mockk.io,nextjs.org,objects.githubusercontent.com,ocsp.digicert.com,ocsp.geotrust.com,ocsp.globalsign.com,ocsp.identrust.com,ocsp.sectigo.com,ocsp.ssl.com,ocsp.thawte.com,ocsp.usertrust.com,ocsp.verisign.com,packages.confluent.io,patch-diff.githubusercontent.com,patchdiff.githubusercontent.com,plugins-artifacts.gradle.org,plugins.gradle.org,raw.githubusercontent.com,react.dev,repo.gradle.org,repo.grails.org,repo.maven.apache.org,repo.spring.io,repo1.maven.org,repository.apache.org,s.symcb.com,s.symcd.com,scans-in.gradle.com,security.ubuntu.com,services.gradle.org,spring.io,tailwindcss.com,tanstack.com,ts-crl.ws.symantec.com,ts-ocsp.ws.symantec.com,vite.dev,vitest.dev,www.java.com,www.typescriptlang.org"
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_API_URL: ${{ github.api_url }}
-          GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: "{\"add_comment\":{\"max\":1,\"target\":\"${{ github.event.inputs.pr-number }}\"},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"push_to_pull_request_branch\":{\"allowed_files\":[\"*.ts\",\"**/*.ts\",\"*.tsx\",\"**/*.tsx\",\"*.mts\",\"**/*.mts\",\"*.cts\",\"**/*.cts\",\"*.js\",\"**/*.js\",\"*.jsx\",\"**/*.jsx\",\"*.mjs\",\"**/*.mjs\",\"*.cjs\",\"**/*.cjs\",\"*.css\",\"**/*.css\",\"*.scss\",\"**/*.scss\",\"*.astro\",\"**/*.astro\",\"*.graphql\",\"**/*.graphql\",\"*.json\",\"**/*.json\",\"*.snap\",\"**/*.snap\",\"*.kt\",\"**/*.kt\",\"*.java\",\"**/*.java\",\"build.gradle.kts\",\"**/build.gradle.kts\",\"**/libs.versions.toml\",\"package.json\",\"nais/**\",\"**/nais/**\",\".nais/**\"],\"fallback_as_pull_request\":false,\"if_no_changes\":\"ignore\",\"max\":1,\"max_patch_size\":4096,\"protect_top_level_dot_folders\":true,\"protected_dot_folder_excludes\":[\".nais/\"],\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_path_exclude\":[\"package.json\"],\"protected_files_policy\":\"blocked\",\"target\":\"${{ github.event.inputs.pr-number }}\"}}"
+          GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: "{\"add_comment\":{\"max\":1,\"target\":\"${{ github.event.inputs.pr-number }}\"},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"push_to_pull_request_branch\":{\"allowed_files\":[\"*.ts\",\"**/*.ts\",\"*.tsx\",\"**/*.tsx\",\"*.mts\",\"**/*.mts\",\"*.cts\",\"**/*.cts\",\"*.js\",\"**/*.js\",\"*.jsx\",\"**/*.jsx\",\"*.mjs\",\"**/*.mjs\",\"*.cjs\",\"**/*.cjs\",\"*.css\",\"**/*.css\",\"*.scss\",\"**/*.scss\",\"*.astro\",\"**/*.astro\",\"*.graphql\",\"**/*.graphql\",\"*.json\",\"**/*.json\",\"*.snap\",\"**/*.snap\",\"*.kt\",\"**/*.kt\",\"*.java\",\"**/*.java\",\"build.gradle.kts\",\"**/build.gradle.kts\",\"**/libs.versions.toml\",\"package.json\",\"pnpm-workspace.yaml\",\"nais/**\",\"**/nais/**\",\".nais/**\"],\"fallback_as_pull_request\":false,\"if_no_changes\":\"ignore\",\"max\":1,\"max_patch_size\":4096,\"protect_top_level_dot_folders\":true,\"protected_dot_folder_excludes\":[\".nais/\"],\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_path_exclude\":[\"package.json\",\"pnpm-workspace.yaml\"],\"protected_files_policy\":\"blocked\",\"target\":\"${{ github.event.inputs.pr-number }}\"}}"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_AW_GITHUB_TOKEN_SOURCE: "github_actions"
         with:

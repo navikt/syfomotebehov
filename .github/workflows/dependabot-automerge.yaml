@@ -20,7 +20,7 @@ jobs:
       contents: read # Verify the latest branch update.
       pull-requests: write # Dismiss stale approvals.
       statuses: read # Check commit statuses.
-    uses: navikt/dependenator/.github/workflows/automerge.yaml@05d4a712018f2f73cb7df236721f39fa5fa34050
+    uses: navikt/dependenator/.github/workflows/automerge.yaml@67c44a0c8debc9163fbad45a56508cf8e71f46a4
     with:
       preview: false
     secrets:
