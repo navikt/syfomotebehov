@@ -22,6 +22,6 @@ jobs:
       pull-requests: read # Les PR, commits og reviews
       statuses: read # Kontroller commit-statuser i tillegg til sjekker
     steps:
-      - uses: navikt/dependenator/actions/automerge@156c3f680b6c5e2f8d611c7cc49c46ba5603d59b
+      - uses: navikt/dependenator/actions/automerge@05d4a712018f2f73cb7df236721f39fa5fa34050
         with:
           preview: "true"
