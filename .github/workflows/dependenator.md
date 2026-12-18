@@ -21,6 +21,10 @@ on:
         description: Valgfri instruks til denne vurderingen.
         required: false
         type: string
+      retry:
+        description: Reservert for nattkjøringen. La feltet stå tomt.
+        required: false
+        type: string
   # The selector checks comment authors. Self-dispatch uses the Actions bot.
   roles: all
   reaction: none
@@ -34,7 +38,7 @@ on:
   steps:
     - name: Velg Dependabot-PR
       id: select
-      uses: navikt/dependenator/actions/automerge/selector@156c3f680b6c5e2f8d611c7cc49c46ba5603d59b
+      uses: navikt/dependenator/actions/automerge/selector@05d4a712018f2f73cb7df236721f39fa5fa34050
       with:
         pr-number: ${{ github.event.inputs.pr-number }}
         instruction: ${{ github.event.inputs.instruction }}
@@ -72,7 +76,7 @@ network:
     - github-package-registry-mirror.gc.nav.no
 
 imports:
-  - uses: navikt/dependenator/.github/workflows/shared/dependenator.md@156c3f680b6c5e2f8d611c7cc49c46ba5603d59b
+  - uses: navikt/dependenator/.github/workflows/shared/dependenator.md@05d4a712018f2f73cb7df236721f39fa5fa34050
     with:
       ci-start: automatic
       allow-nais: disabled
