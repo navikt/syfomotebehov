@@ -38,7 +38,7 @@ jobs:
       pull-requests: read
       security-events: read
       statuses: read
-    uses: navikt/dependenator/.github/workflows/dependency-validation.yaml@67c44a0c8debc9163fbad45a56508cf8e71f46a4
+    uses: navikt/dependenator/.github/workflows/dependency-validation.yaml@c075eb9caea13232eeae5088117743b18edfed99
     with:
       pr-number: ${{ inputs.pr-number }}
       head-sha: ${{ inputs.head-sha }}
@@ -56,7 +56,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: navikt/dependenator/actions/dependency-validation-report@67c44a0c8debc9163fbad45a56508cf8e71f46a4
+      - uses: navikt/dependenator/actions/dependency-validation-report@c075eb9caea13232eeae5088117743b18edfed99
         with:
           pr-number: ${{ inputs.pr-number }}
           head-sha: ${{ inputs.head-sha }}
@@ -67,5 +67,7 @@ jobs:
           validation-result: ${{ needs.validate.result }}
           build-result: ${{ needs.validate.outputs.build-result }}
           scan-result: ${{ needs.validate.outputs.scan-result }}
+          rebase-from: ${{ needs.validate.outputs.rebase-from }}
+          scan-scope: ${{ needs.validate.outputs.scan-scope }}
           checks-result: ${{ needs.validate.outputs.checks-result }}
           smoke-result: ${{ needs.validate.outputs.smoke-result }}
