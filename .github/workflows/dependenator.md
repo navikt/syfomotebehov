@@ -2,7 +2,19 @@
 name: Dependenator
 description: Vurder en Dependabot-oppdatering, rett nødvendige endringer og rapporter hva som er kontrollert.
 engine: copilot
-model: claude-opus-5.5
+model: claude-sonnet-5.6
+# USD per token. Fjern når gh-aw leverer de samme satsene i begge jobbene.
+# https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+models:
+  providers:
+    github-copilot:
+      models:
+        claude-sonnet-5.6:
+          cost:
+            input: "2e-06"
+            output: "1e-05"
+            cache_read: "1e-07"
+            cache_write: "2.5e-06"
 
 on:
   schedule:
@@ -38,7 +50,7 @@ on:
   steps:
     - name: Velg Dependabot-PR
       id: select
-      uses: navikt/dependenator/actions/automerge/selector@c075eb9caea13232eeae5088117743b18edfed99
+      uses: navikt/dependenator/actions/automerge/selector@0c4946b605f872cc4b14ee246079658ff12b1687
       with:
         pr-number: ${{ github.event.inputs.pr-number }}
         instruction: ${{ github.event.inputs.instruction }}
@@ -76,7 +88,7 @@ network:
     - github-package-registry-mirror.gc.nav.no
 
 imports:
-  - uses: navikt/dependenator/.github/workflows/shared/dependenator.md@c075eb9caea13232eeae5088117743b18edfed99
+  - uses: navikt/dependenator/.github/workflows/shared/dependenator.md@0c4946b605f872cc4b14ee246079658ff12b1687
     with:
       ci-start: automatic
       allow-nais: disabled
